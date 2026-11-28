@@ -146,10 +146,13 @@ const toN = (x, y) => ({ x: Math.min(1, Math.max(0, (x - area.x) / area.w)), y: 
 
 // ---------- audio (pentatonic, synthesized) ----------
 let ac = null, master = null;
+function resumeAc() { try { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 const PENT = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
 function audio() {
   if (!ac) {
     try {
+      // iOS: play through the "playback" session so the ring/silent switch doesn't mute the game
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       ac = new (window.AudioContext || window.webkitAudioContext)();
       master = ac.createGain(); master.gain.value = 0.22;
       const dl = ac.createDelay(); dl.delayTime.value = 0.28;
@@ -157,9 +160,34 @@ function audio() {
       master.connect(ac.destination); master.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(ac.destination);
     } catch (e) { return null; }
   }
-  if (ac.state === 'suspended') ac.resume();
+  if (ac.state !== 'running' && !document.hidden) resumeAc();
   return ac;
 }
+
+// iOS WebKit (Safari and Chrome on iPhone) only unlocks audio inside touchend/click,
+// not pointerdown. Unlock on every such gesture, since iOS can suspend it again later.
+let silentEl = null;
+function silentWavUrl() {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  str(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+function unlockAudio() {
+  if (save.muted || !audio()) return;
+  // a one-sample silent buffer started inside the gesture is what actually unlocks WebKit
+  try { const b = ac.createBuffer(1, 1, 22050), s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0); } catch (e) {}
+  // older iOS without navigator.audioSession: a looping silent <audio> moves the page to the playback category
+  if (!navigator.audioSession) {
+    if (!silentEl) { silentEl = new Audio(silentWavUrl()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); }
+    if (silentEl.paused) silentEl.play().catch(() => {});
+  }
+}
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 function note(step, when = 0, len = 1.1, vol = 1) {
   if (save.muted || !audio()) return;
   const t = ac.currentTime + when;
@@ -226,7 +254,10 @@ function setSoundIcon() {
     ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>'
     : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 }
-$('sound').onclick = () => { save.muted = !save.muted; setSoundIcon(); persist(); if (!save.muted) note(4, 0, 0.5, 0.5); };
+$('sound').onclick = () => {
+  save.muted = !save.muted; setSoundIcon(); persist();
+  if (save.muted) { if (silentEl) silentEl.pause(); } else { unlockAudio(); note(4, 0, 0.5, 0.5); }
+};
 $('skyBtn').onclick = openSky;
 $('skyClose').onclick = () => $('sky').classList.remove('open');
 $('hello').addEventListener('pointerdown', () => {
@@ -382,8 +413,8 @@ let running = false;
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (ac) ac.suspend(); persist(); }
-  else kick();
+  if (document.hidden) { if (ac) ac.suspend(); if (silentEl) silentEl.pause(); persist(); }
+  else { if (ac && !save.muted) resumeAc(); kick(); }
 });
 addEventListener('resize', resize);
 
