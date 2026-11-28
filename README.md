@@ -1,0 +1,26 @@
+# Flowtown
+
+A traffic city-builder for Windows and the browser. Draw roads, connect houses to the malls of the same colour, and keep the traffic flowing as the city grows.
+
+**Play in your browser:** see the GitHub Pages link in the repository's About section (v2 at the root, v1 at `/v1/`).
+
+## Versions
+| Version | Folder | Highlights |
+|---|---|---|
+| **v2** | `Flowtown-v2/` | Map starts small and expands, malls with 2 entrances that grow from level 1 to 5, realistic cars and congestion, mixed colours, darker cream look |
+| v1 | `Flowtown/` | Calm sandbox: no game over, god mode, 4 map themes |
+
+## Controls
+- **Left-drag**: build roads · **Right-drag**: erase (full refund) · **Wheel**: zoom · **Middle-drag**: pan
+- `1`–`6` tools · `Space` pause · `F1`/`F2`/`F3` speed · `H` heat map · `G` freeze growth · `Tab` stats · `Esc` menu
+- God mode: `Q W E R T Z X C` god tools, `V` rotate mall, `[` `]` colour
+
+## Run locally
+```
+cd Flowtown-v2
+npm install
+npm run dev
+```
+Build a Windows .exe with `npm run build` and then `npx electron-packager . "Flowtown v2" --platform=win32 --arch=x64 --out=release`.
+
+Built with TypeScript, Canvas 2D, Vite and Electron.

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flowtown-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Flowtown/node_modules/vite/bin/vite.js", "Flowtown", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "flowtown-v2-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Flowtown-v2/node_modules/vite/bin/vite.js", "Flowtown-v2", "--port", "5174", "--strictPort"],
+      "port": 5174
+    }
+  ]
+}
