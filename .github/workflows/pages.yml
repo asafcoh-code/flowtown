@@ -1,4 +1,4 @@
-name: Deploy Flowtown to GitHub Pages
+name: Deploy games to GitHub Pages
 
 on:
   push:
@@ -39,6 +39,8 @@ jobs:
           cp -r Flowtown-v3/dist/. _site/
           cp -r Flowtown-v2/dist/. _site/v2/
           cp -r Flowtown/dist/. _site/v1/
+          mkdir -p _site/tidepool
+          cp Tidepool/index.html Tidepool/game.js Tidepool/manifest.webmanifest Tidepool/icon.svg _site/tidepool/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

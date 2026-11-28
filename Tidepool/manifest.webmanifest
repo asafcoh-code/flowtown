@@ -1,0 +1,14 @@
+{
+  "name": "Tidepool",
+  "short_name": "Tidepool",
+  "description": "A calm, endless sorting game. No timer, no rush.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#072230",
+  "theme_color": "#0a2f3c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -36,6 +36,19 @@
         "--strictPort"
       ],
       "port": 5175
+    },
+    {
+      "name": "tidepool-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Flowtown-v3/node_modules/vite/bin/vite.js",
+        "Tidepool",
+        "--port",
+        "5176",
+        "--strictPort",
+        "--host"
+      ],
+      "port": 5176
     }
   ]
 }

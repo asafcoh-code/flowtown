@@ -25,3 +25,13 @@ npm run dev
 Build a Windows .exe with `npm run build` and then `npx electron-packager . "Flowtown v3" --platform=win32 --arch=x64 --out=release`.
 
 Built with TypeScript, Canvas 2D, Vite and Electron.
+
+---
+
+# Tidepool
+
+A calm, endless sorting game for phones (iOS and Android, played in the browser). Tap a pool, then tap another to move pebbles; gather each colour together and a sea friend moves in. No timer, no fail state, free undo, and a tide button that brings an extra pool whenever you want one.
+
+**Play:** `/tidepool/` on the GitHub Pages site. Add it to your home screen for full-screen play.
+
+Plain HTML/JS, no build step: open `Tidepool/` with any static server. The design research behind it is in `research/stress-relief/`.
