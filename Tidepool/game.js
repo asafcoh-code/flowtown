@@ -182,11 +182,11 @@ function unlockAudio() {
   if (!ac) return;
   // a one-sample silent buffer started inside the gesture is what actually unlocks WebKit
   try { const b = ac.createBuffer(1, 1, 22050), s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0); } catch (e) {}
-  // older iOS without navigator.audioSession: a looping silent <audio> moves the page to the playback category
-  if (!navigator.audioSession) {
-    if (!silentEl) { silentEl = new Audio(silentWavUrl()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); }
-    if (silentEl.paused) silentEl.play().catch(() => {});
-  }
+  // A looping silent <audio> moves the page to the "playback" category so the silent switch
+  // doesn't mute Web Audio. Always used: Chrome on iOS (WKWebView) exposes navigator.audioSession
+  // but ignores it, so it can't be the only fix.
+  if (!silentEl) { silentEl = new Audio(silentWavUrl()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); }
+  if (silentEl.paused) { const p = silentEl.play(); if (p && p.catch) p.catch(() => {}); }
 }
 ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 function bell(freq, when = 0, vol = 0.12, dur = 1.1) {
