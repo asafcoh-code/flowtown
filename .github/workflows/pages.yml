@@ -41,6 +41,8 @@ jobs:
           cp -r Flowtown/dist/. _site/v1/
           mkdir -p _site/tidepool
           cp Tidepool/index.html Tidepool/game.js Tidepool/manifest.webmanifest Tidepool/icon.svg _site/tidepool/
+          mkdir -p _site/knotlight
+          cp Knotlight/index.html Knotlight/game.js Knotlight/manifest.webmanifest Knotlight/icon.svg _site/knotlight/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

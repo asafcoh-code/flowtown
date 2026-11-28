@@ -1,0 +1,14 @@
+{
+  "name": "Knotlight",
+  "short_name": "Knotlight",
+  "description": "A calm, endless untangle puzzle. No timer, no rush.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1433",
+  "theme_color": "#0E1433",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

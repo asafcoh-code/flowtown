@@ -35,3 +35,13 @@ A calm, endless sorting game for phones (iOS and Android, played in the browser)
 **Play:** `/tidepool/` on the GitHub Pages site. Add it to your home screen for full-screen play.
 
 Plain HTML/JS, no build step: open `Tidepool/` with any static server. The design research behind it is in `research/stress-relief/`.
+
+---
+
+# Knotlight
+
+A calm, endless untangle puzzle for phones (iOS and Android, played in the browser). Drag the glowing stars until no threads of light cross. A crossing thread glows coral and turns teal once it's free. Each untangled knot settles into a constellation in your sky map. No timer, no move limit, free undo and a hint that shows a helpful star.
+
+**Play:** `/knotlight/` on the GitHub Pages site. Add it to your home screen for full-screen play.
+
+Plain HTML/JS, no build step: open `Knotlight/` with any static server. The idea and screen mockup are in `research/stress-relief/05-next-three-ideas.md` and `research/stress-relief/mockups/`.

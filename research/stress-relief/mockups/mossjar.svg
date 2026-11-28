@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 900" width="430" height="900" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF3E4"/>
+      <stop offset="1" stop-color="#E6EFD9"/>
+    </linearGradient>
+    <radialGradient id="groundShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3E4A3A" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#3E4A3A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dx="0" dy="6" result="off"/>
+      <feComponentTransfer in="off" result="shadowA">
+        <feFuncA type="linear" slope="0.2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadowA"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="blurSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="27" y="27" width="376" height="846" rx="46" ry="46"/>
+    </clipPath>
+    <clipPath id="jarClip">
+      <path d="M95 200 L335 200 Q355 200 355 222 L355 596 Q355 640 311 640 L119 640 Q75 640 75 596 L75 222 Q75 200 95 200 Z"/>
+    </clipPath>
+    <g id="sprout">
+      <path d="M0 0 Q-2 -25 0 -50" stroke="#4F8A45" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-11" cy="-28" rx="11" ry="5" transform="rotate(-30 -11 -28)" fill="#6FA35A"/>
+      <ellipse cx="11" cy="-36" rx="11" ry="5" transform="rotate(30 11 -36)" fill="#88BD6B"/>
+      <ellipse cx="-9" cy="-44" rx="8" ry="4" transform="rotate(-20 -9 -44)" fill="#6FA35A"/>
+      <path d="M0 -50 Q6 -54 4 -59 Q1 -62 -1 -58" stroke="#4F8A45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Phone body -->
+  <rect x="15" y="15" width="400" height="870" rx="56" ry="56" fill="#111"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#screenClip)">
+    <rect x="27" y="27" width="376" height="846" fill="url(#bgGrad)"/>
+
+    <!-- Light rays -->
+    <polygon points="90,27 150,27 40,430 -10,430" fill="#FFFFFF" opacity="0.25"/>
+    <polygon points="230,27 262,27 120,640 80,640" fill="#FFFFFF" opacity="0.25"/>
+    <polygon points="320,27 350,27 215,600 185,600" fill="#FFFFFF" opacity="0.25"/>
+
+    <!-- Status bar -->
+    <text x="58" y="62" font-size="16" font-weight="600" fill="#3E4A3A">9:41</text>
+    <rect x="322" y="50" width="4" height="7" rx="1" fill="#3E4A3A"/>
+    <rect x="328" y="47" width="4" height="10" rx="1" fill="#3E4A3A"/>
+    <rect x="334" y="44" width="4" height="13" rx="1" fill="#3E4A3A"/>
+    <rect x="340" y="41" width="4" height="16" rx="1" fill="#3E4A3A"/>
+    <rect x="352" y="48" width="30" height="16" rx="4" fill="none" stroke="#3E4A3A" stroke-width="1.5"/>
+    <rect x="355" y="51" width="20" height="10" rx="2" fill="#3E4A3A"/>
+    <rect x="384" y="53" width="3" height="6" rx="1.5" fill="#3E4A3A"/>
+
+    <!-- Dynamic island -->
+    <rect x="160" y="38" width="110" height="30" rx="15" ry="15" fill="#000"/>
+
+    <!-- Welcome card -->
+    <g filter="url(#softShadow)">
+      <rect x="42" y="88" width="300" height="66" rx="20" ry="20" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    <!-- Mini snail icon -->
+    <ellipse cx="78" cy="122" rx="13" ry="5" fill="#E9D9B8" stroke="#C9B48E" stroke-width="1"/>
+    <circle cx="82" cy="111" r="9" fill="#C89B6D" stroke="#8B6A4E" stroke-width="1.2"/>
+    <path d="M82 111 m0 -5 a5 5 0 1 1 -5 5 a2.5 2.5 0 1 1 2.5 -2.5" stroke="#8B6A4E" stroke-width="1.2" fill="none"/>
+    <ellipse cx="90" cy="121" rx="4" ry="3" fill="#E9D9B8"/>
+    <line x1="91" y1="118" x2="93" y2="112" stroke="#C9B48E" stroke-width="1.2"/>
+    <circle cx="93" cy="111" r="1.4" fill="#3E4A3A"/>
+    <text x="108" y="115" font-size="14" font-weight="700" fill="#3E4A3A">While you were away</text>
+    <text x="108" y="134" font-size="12" fill="#6E7A66">A snail moved in · the fern grew</text>
+
+    <!-- Journal button -->
+    <circle cx="372" cy="121" r="17" fill="#FFFFFF" fill-opacity="0.9"/>
+    <rect x="364" y="112" width="16" height="18" rx="2" fill="none" stroke="#3E4A3A" stroke-width="1.6"/>
+    <path d="M368 112 V130" stroke="#3E4A3A" stroke-width="1.6"/>
+    <path d="M371 119 H377 M371 124 H377" stroke="#3E4A3A" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- Ground shadow -->
+    <ellipse cx="215" cy="652" rx="160" ry="13" fill="url(#groundShadow)"/>
+
+    <!-- Jar contents (clipped to jar) -->
+    <g clip-path="url(#jarClip)">
+      <!-- Soil -->
+      <path d="M75 560 Q130 548 190 560 T355 556 L355 650 L75 650 Z" fill="#8B6A4E"/>
+      <path d="M75 602 Q150 594 215 604 T355 600 L355 650 L75 650 Z" fill="#74563F"/>
+
+      <!-- Back moss mound -->
+      <path d="M75 585 Q105 505 170 530 Q200 470 265 520 Q320 490 355 548 L355 620 L75 620 Z" fill="#4F8A45"/>
+      <!-- Mid moss mound -->
+      <path d="M75 578 Q120 520 185 548 Q235 500 290 545 Q325 530 355 565 L355 620 L75 620 Z" fill="#6FA35A"/>
+      <!-- Front moss mound -->
+      <path d="M75 600 Q150 556 220 590 Q290 560 355 596 L355 625 L75 625 Z" fill="#88BD6B"/>
+      <!-- Moss dot texture -->
+      <g fill="#4F8A45" opacity="0.5">
+        <circle cx="110" cy="572" r="2"/>
+        <circle cx="150" cy="560" r="2"/>
+        <circle cx="200" cy="558" r="2"/>
+        <circle cx="248" cy="566" r="2"/>
+        <circle cx="282" cy="558" r="2"/>
+        <circle cx="332" cy="580" r="2"/>
+        <circle cx="262" cy="532" r="2"/>
+      </g>
+      <g fill="#C9E7B0" opacity="0.7">
+        <circle cx="120" cy="612" r="1.8"/>
+        <circle cx="180" cy="608" r="1.8"/>
+        <circle cx="240" cy="612" r="1.8"/>
+        <circle cx="290" cy="608" r="1.8"/>
+        <circle cx="340" cy="614" r="1.8"/>
+        <circle cx="130" cy="590" r="1.6"/>
+        <circle cx="222" cy="592" r="1.6"/>
+      </g>
+
+      <!-- Gravel bottom -->
+      <g>
+        <ellipse cx="95" cy="630" rx="9" ry="6" fill="#A89F93"/>
+        <ellipse cx="125" cy="638" rx="7" ry="5" fill="#8F877C"/>
+        <ellipse cx="160" cy="626" rx="8" ry="6" fill="#BDB5A8"/>
+        <ellipse cx="196" cy="639" rx="10" ry="6" fill="#A89F93"/>
+        <ellipse cx="232" cy="628" rx="7" ry="5" fill="#8F877C"/>
+        <ellipse cx="265" cy="638" rx="9" ry="6" fill="#BDB5A8"/>
+        <ellipse cx="302" cy="626" rx="8" ry="6" fill="#A89F93"/>
+        <ellipse cx="336" cy="638" rx="9" ry="6" fill="#8F877C"/>
+        <ellipse cx="112" cy="648" rx="6" ry="4" fill="#BDB5A8"/>
+        <ellipse cx="250" cy="648" rx="6" ry="4" fill="#A89F93"/>
+      </g>
+
+      <!-- Pebbles -->
+      <ellipse cx="160" cy="606" rx="18" ry="12" fill="#7F8C9A"/>
+      <ellipse cx="155" cy="601" rx="6" ry="3.5" fill="#FFFFFF" fill-opacity="0.45"/>
+      <ellipse cx="300" cy="604" rx="22" ry="15" fill="#B9C4CE"/>
+      <ellipse cx="294" cy="598" rx="7" ry="4" fill="#FFFFFF" fill-opacity="0.5"/>
+      <ellipse cx="236" cy="582" rx="30" ry="15" fill="#9AA5B1"/>
+      <ellipse cx="228" cy="576" rx="9" ry="4" fill="#FFFFFF" fill-opacity="0.45"/>
+
+      <!-- Curly fern -->
+      <path d="M140 590 Q132 500 150 430" stroke="#4F8A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="17" ry="7" transform="translate(134 540) rotate(-40)" fill="#6FA35A"/>
+      <ellipse cx="0" cy="0" rx="15" ry="6" transform="translate(142 520) rotate(35)" fill="#88BD6B"/>
+      <ellipse cx="0" cy="0" rx="16" ry="6.5" transform="translate(137 500) rotate(-35)" fill="#6FA35A"/>
+      <ellipse cx="0" cy="0" rx="13" ry="5.5" transform="translate(145 478) rotate(30)" fill="#88BD6B"/>
+      <ellipse cx="0" cy="0" rx="12" ry="5" transform="translate(147 455) rotate(-25)" fill="#6FA35A"/>
+      <path d="M150 430 Q162 418 166 430 Q168 444 156 442 Q150 438 154 433" stroke="#4F8A45" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <!-- Mushroom A -->
+      <rect x="314" y="574" width="8" height="18" rx="3" fill="#F4EADB"/>
+      <path d="M298 578 Q318 546 338 578 Z" fill="#E0584B"/>
+      <circle cx="310" cy="572" r="3" fill="#FFFFFF"/>
+      <circle cx="322" cy="566" r="2.5" fill="#FFFFFF"/>
+      <circle cx="330" cy="575" r="2.5" fill="#FFFFFF"/>
+
+      <!-- Mushroom B -->
+      <rect x="203" y="584" width="6" height="14" rx="2" fill="#F4EADB"/>
+      <path d="M194 586 Q206 566 218 586 Z" fill="#E0584B"/>
+      <circle cx="200" cy="578" r="2" fill="#FFFFFF"/>
+      <circle cx="210" cy="574" r="1.8" fill="#FFFFFF"/>
+      <circle cx="214" cy="582" r="1.6" fill="#FFFFFF"/>
+
+      <!-- Glowing crystal -->
+      <circle cx="278" cy="520" r="26" fill="#B9A7F0" opacity="0.25"/>
+      <polygon points="278,500 288,520 284,544 272,544 268,520" fill="#B9A7F0" stroke="#D7CCFA" stroke-width="1.5"/>
+      <path d="M278 500 L278 544" stroke="#FFFFFF" stroke-width="1" opacity="0.5"/>
+
+      <!-- Snail on moss -->
+      <ellipse cx="100" cy="566" rx="24" ry="8" fill="#E9D9B8"/>
+      <circle cx="108" cy="552" r="12" fill="#C89B6D" stroke="#8B6A4E" stroke-width="2"/>
+      <path d="M108 552 m0 -8 a8 8 0 1 1 -8 8 a5 5 0 1 1 5 -5" stroke="#8B6A4E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="122" cy="563" rx="7" ry="5" fill="#E9D9B8"/>
+      <line x1="124" y1="560" x2="127" y2="548" stroke="#E9D9B8" stroke-width="2"/>
+      <line x1="120" y1="559" x2="119" y2="548" stroke="#E9D9B8" stroke-width="2"/>
+      <circle cx="127" cy="547" r="2" fill="#3E4A3A"/>
+      <circle cx="119" cy="547" r="2" fill="#3E4A3A"/>
+
+      <!-- Frog sitting on pebble -->
+      <ellipse cx="216" cy="580" rx="8" ry="5" fill="#4FA04A"/>
+      <ellipse cx="256" cy="580" rx="8" ry="5" fill="#4FA04A"/>
+      <ellipse cx="236" cy="556" rx="21" ry="17" fill="#6DBE5A"/>
+      <ellipse cx="236" cy="563" rx="12" ry="8" fill="#B8E3A0" opacity="0.8"/>
+      <circle cx="226" cy="540" r="7" fill="#6DBE5A"/>
+      <circle cx="246" cy="540" r="7" fill="#6DBE5A"/>
+      <circle cx="226" cy="539" r="4" fill="#FFFFFF"/>
+      <circle cx="246" cy="539" r="4" fill="#FFFFFF"/>
+      <circle cx="227" cy="540" r="2" fill="#3E4A3A"/>
+      <circle cx="247" cy="540" r="2" fill="#3E4A3A"/>
+      <circle cx="220" cy="559" r="3" fill="#F4A08A" opacity="0.5"/>
+      <circle cx="252" cy="559" r="3" fill="#F4A08A" opacity="0.5"/>
+      <path d="M228 562 Q236 568 244 562" stroke="#3E4A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+      <!-- Sparkle motes inside jar -->
+      <circle cx="150" cy="300" r="9" fill="#FFFFFF" opacity="0.3"/>
+      <path d="M150 294 Q150 300 156 300 Q150 300 150 306 Q150 300 144 300 Q150 300 150 294 Z" fill="#FFFBE6"/>
+      <circle cx="290" cy="340" r="8" fill="#FFFFFF" opacity="0.3"/>
+      <path d="M290 335 Q290 340 295 340 Q290 340 290 345 Q290 340 285 340 Q290 340 290 335 Z" fill="#FFFBE6"/>
+      <circle cx="184" cy="246" r="7" fill="#FFFFFF" opacity="0.3"/>
+      <path d="M184 241 Q184 246 189 246 Q184 246 184 251 Q184 246 179 246 Q184 246 184 241 Z" fill="#FFFBE6"/>
+      <circle cx="210" cy="420" r="2" fill="#FFFFFF"/>
+      <circle cx="320" cy="250" r="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Glass body -->
+    <path d="M95 200 L335 200 Q355 200 355 222 L355 596 Q355 640 311 640 L119 640 Q75 640 75 596 L75 222 Q75 200 95 200 Z" fill="#DFF1EE" fill-opacity="0.35" stroke="#9CC7C0" stroke-width="2.5"/>
+
+    <!-- Glass highlight streaks -->
+    <path d="M96 236 Q88 320 98 410" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M106 440 Q101 480 106 520" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+    <!-- Condensation droplets -->
+    <g fill="#FFFFFF" opacity="0.5">
+      <circle cx="300" cy="262" r="3.5"/>
+      <circle cx="326" cy="292" r="2.5"/>
+      <ellipse cx="316" cy="372" rx="3" ry="4"/>
+      <circle cx="106" cy="290" r="2.5"/>
+      <ellipse cx="338" cy="448" rx="3" ry="3.5"/>
+      <circle cx="96" cy="466" r="3.5"/>
+      <circle cx="330" cy="512" r="2"/>
+      <circle cx="310" cy="222" r="2"/>
+    </g>
+
+    <!-- Lid -->
+    <rect x="88" y="200" width="254" height="10" rx="5" fill="#A87D52"/>
+    <rect x="92" y="166" width="246" height="42" rx="14" ry="14" fill="#C89B6D"/>
+    <rect x="96" y="170" width="238" height="7" rx="3.5" fill="#DDB68A" opacity="0.6"/>
+    <path d="M140 172 L140 204 M190 172 L190 204 M240 172 L240 204 M290 172 L290 204" stroke="#A87D52" stroke-width="1.2" opacity="0.5"/>
+
+    <!-- Garden tray panel -->
+    <rect x="45" y="690" width="340" height="140" rx="28" ry="28" fill="#FFFFFF" fill-opacity="0.7"/>
+
+    <!-- Mist/water-drop button -->
+    <circle cx="52" cy="655" r="18" fill="#FFFFFF" fill-opacity="0.85"/>
+    <path d="M52 644 C47 651 45 655 45 659 A7 7 0 0 0 59 659 C59 655 57 651 52 644 Z" fill="#6E9FA0"/>
+
+    <!-- Item cards -->
+    <rect x="58" y="726" width="68" height="68" rx="16" ry="16" fill="#FFF8EC" stroke="#D8CBB4" stroke-width="1"/>
+    <rect x="140" y="726" width="68" height="68" rx="16" ry="16" fill="#FFF8EC" stroke="#D8CBB4" stroke-width="1"/>
+    <rect x="222" y="726" width="68" height="68" rx="16" ry="16" fill="#FFF8EC" stroke="#D8CBB4" stroke-width="1"/>
+    <rect x="304" y="726" width="68" height="68" rx="16" ry="16" fill="#FFF8EC" stroke="#D8CBB4" stroke-width="1"/>
+    <!-- Picked-up slot marker -->
+    <rect x="144" y="730" width="60" height="60" rx="13" ry="13" fill="none" stroke="#3E4A3A" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
+
+    <!-- Icon: pebble -->
+    <ellipse cx="92" cy="762" rx="18" ry="13" fill="#9AA5B1"/>
+    <ellipse cx="87" cy="757" rx="6" ry="3.5" fill="#FFFFFF" fill-opacity="0.5"/>
+    <ellipse cx="104" cy="772" rx="9" ry="7" fill="#B9C4CE"/>
+    <!-- Icon: fern sprout -->
+    <use href="#sprout" transform="translate(174 786) scale(0.8)"/>
+    <!-- Icon: mushroom -->
+    <rect x="252" y="762" width="8" height="16" rx="3" fill="#F4EADB"/>
+    <path d="M238 766 Q256 736 274 766 Z" fill="#E0584B"/>
+    <circle cx="248" cy="755" r="2.5" fill="#FFFFFF"/>
+    <circle cx="260" cy="750" r="2" fill="#FFFFFF"/>
+    <circle cx="266" cy="760" r="2" fill="#FFFFFF"/>
+    <!-- Icon: crystal -->
+    <circle cx="338" cy="762" r="20" fill="#B9A7F0" opacity="0.2"/>
+    <polygon points="338,738 350,760 345,784 331,784 326,760" fill="#B9A7F0" stroke="#D7CCFA" stroke-width="1.2"/>
+    <path d="M338 738 L338 784" stroke="#FFFFFF" stroke-width="1" opacity="0.5"/>
+
+    <!-- Dotted drag path from tray card to fingertip -->
+    <path d="M174 724 C166 640 196 600 200 534" stroke="#3E4A3A" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" fill="none" opacity="0.45"/>
+
+    <!-- Dragged fern copy with soft shadow -->
+    <ellipse cx="208" cy="496" rx="26" ry="6" fill="#3E4A3A" opacity="0.18" filter="url(#blurSoft)"/>
+    <g filter="url(#softShadow)">
+      <use href="#sprout" transform="translate(200 492) scale(1.3)"/>
+    </g>
+
+    <!-- Translucent fingertip -->
+    <ellipse cx="200" cy="506" rx="23" ry="28" fill="#FFFFFF" fill-opacity="0.4" stroke="#3E4A3A" stroke-opacity="0.2" stroke-width="1.5"/>
+
+    <!-- Home indicator -->
+    <rect x="170" y="852" width="90" height="5" rx="2.5" ry="2.5" fill="#3E4A3A" fill-opacity="0.4"/>
+  </g>
+</svg>

@@ -49,6 +49,19 @@
         "--host"
       ],
       "port": 5176
+    },
+    {
+      "name": "knotlight-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Flowtown-v3/node_modules/vite/bin/vite.js",
+        "Knotlight",
+        "--port",
+        "5177",
+        "--strictPort",
+        "--host"
+      ],
+      "port": 5177
     }
   ]
 }

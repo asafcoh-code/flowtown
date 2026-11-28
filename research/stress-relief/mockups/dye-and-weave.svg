@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 900" width="430" height="900">
+  <defs>
+    <clipPath id="screenClip">
+      <rect x="27" y="27" width="376" height="846" rx="46"/>
+    </clipPath>
+    <pattern id="linen" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="1" fill="#5A4A3A" fill-opacity="0.06"/>
+    </pattern>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+      <rect width="1" height="4" fill="#000000" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="lift" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#3A2E22" flood-opacity="0.28"/>
+    </filter>
+    <linearGradient id="qg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4B6A0"/><stop offset="1" stop-color="#E38C7A"/>
+    </linearGradient>
+    <linearGradient id="qg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8A8E0"/><stop offset="1" stop-color="#8C7BC4"/>
+    </linearGradient>
+    <linearGradient id="qg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A8D5BA"/><stop offset="1" stop-color="#5FA384"/>
+    </linearGradient>
+    <linearGradient id="qg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9CBE8"/><stop offset="1" stop-color="#5E92C2"/>
+    </linearGradient>
+    <linearGradient id="qg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2D48A"/><stop offset="1" stop-color="#D9A05A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Phone body -->
+  <rect x="15" y="15" width="400" height="870" rx="56" fill="#111"/>
+
+  <g clip-path="url(#screenClip)">
+    <!-- Background -->
+    <rect x="27" y="27" width="376" height="846" fill="#F3EBDD"/>
+    <rect x="27" y="27" width="376" height="846" fill="url(#linen)"/>
+
+    <!-- Dynamic island -->
+    <rect x="160" y="38" width="110" height="30" rx="15" fill="#000"/>
+
+    <!-- Status bar -->
+    <text x="52" y="62" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#5A4A3A">9:41</text>
+    <rect x="322" y="53" width="3" height="5" rx="0.8" fill="#5A4A3A"/>
+    <rect x="328" y="50" width="3" height="8" rx="0.8" fill="#5A4A3A"/>
+    <rect x="334" y="47" width="3" height="11" rx="0.8" fill="#5A4A3A"/>
+    <rect x="340" y="44" width="3" height="14" rx="0.8" fill="#5A4A3A"/>
+    <rect x="356" y="46" width="22" height="12" rx="3" fill="none" stroke="#5A4A3A" stroke-width="1.2"/>
+    <rect x="358" y="48" width="16" height="8" rx="1.5" fill="#5A4A3A"/>
+    <rect x="379" y="50" width="2" height="4" rx="1" fill="#5A4A3A"/>
+
+    <!-- Quilt strip -->
+    <rect x="40" y="86" width="350" height="58" rx="14" fill="#FFFFFF" fill-opacity="0.35"/>
+    <rect x="58" y="100" width="34" height="34" rx="4" fill="url(#qg1)"/>
+    <rect x="58" y="100" width="34" height="34" rx="4" fill="url(#weave)"/>
+    <rect x="114" y="100" width="34" height="34" rx="4" fill="url(#qg2)"/>
+    <rect x="114" y="100" width="34" height="34" rx="4" fill="url(#weave)"/>
+    <rect x="170" y="100" width="34" height="34" rx="4" fill="url(#qg3)"/>
+    <rect x="170" y="100" width="34" height="34" rx="4" fill="url(#weave)"/>
+    <rect x="226" y="100" width="34" height="34" rx="4" fill="url(#qg4)"/>
+    <rect x="226" y="100" width="34" height="34" rx="4" fill="url(#weave)"/>
+    <rect x="282" y="100" width="34" height="34" rx="4" fill="url(#qg5)"/>
+    <rect x="282" y="100" width="34" height="34" rx="4" fill="url(#weave)"/>
+    <line x1="94" y1="117" x2="112" y2="117" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="150" y1="117" x2="168" y2="117" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="206" y1="117" x2="224" y2="117" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="262" y1="117" x2="280" y2="117" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="318" y1="117" x2="336" y2="117" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <rect x="338" y="100" width="34" height="34" rx="4" fill="none" stroke="#8A6E55" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Loom frame -->
+    <rect x="44" y="196" width="342" height="473" rx="22" fill="#8E6440"/>
+    <rect x="52" y="204" width="326" height="457" rx="16" fill="#B98A5E"/>
+    <circle cx="120" cy="200" r="4" fill="#6B4E36"/>
+    <circle cx="310" cy="200" r="4" fill="#6B4E36"/>
+    <circle cx="120" cy="665" r="4" fill="#6B4E36"/>
+    <circle cx="310" cy="665" r="4" fill="#6B4E36"/>
+
+    <!-- Fabric grid: 6 columns x 8 rows; cell origin x=64+51c, y=230+51r, size 48 -->
+    <!-- Column 0 -->
+    <rect x="64" y="230" width="48" height="48" rx="4" fill="#F4B6A0"/>
+    <rect x="64" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+    <circle cx="88" cy="254" r="3" fill="#6B4E36"/>
+
+    <rect x="64" y="281" width="48" height="48" rx="4" fill="#E9BAA4"/>
+    <rect x="64" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="284" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="332" width="48" height="48" rx="4" fill="#DEBFA7"/>
+    <rect x="64" y="332" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="335" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="383" width="48" height="48" rx="4" fill="#D3C3AB"/>
+    <rect x="64" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="434" width="48" height="48" rx="4" fill="#C9C8AF"/>
+    <rect x="64" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="485" width="48" height="48" rx="4" fill="#BECCB3"/>
+    <rect x="64" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="488" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="536" width="48" height="48" rx="4" fill="#B3D1B6"/>
+    <rect x="64" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="539" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="64" y="587" width="48" height="48" rx="4" fill="#A8D5BA"/>
+    <rect x="64" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="67" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+    <circle cx="88" cy="611" r="3" fill="#6B4E36"/>
+
+    <!-- Column 1 -->
+    <rect x="115" y="230" width="48" height="48" rx="4" fill="#E8B3AD"/>
+    <rect x="115" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="115" y="281" width="48" height="48" rx="4" fill="#DCB6AD"/>
+    <rect x="115" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="284" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (1,2) slot is vacated: recess shown, square lifted below -->
+    <rect x="115" y="332" width="48" height="48" rx="4" fill="#5A4A3A" fill-opacity="0.15"/>
+
+    <rect x="115" y="383" width="48" height="48" rx="4" fill="#C4BAAF"/>
+    <rect x="115" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="115" y="434" width="48" height="48" rx="4" fill="#B7BDAF"/>
+    <rect x="115" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="115" y="485" width="48" height="48" rx="4" fill="#ABBFB0"/>
+    <rect x="115" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="488" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (1,6) out of place: A4A3C1 -->
+    <rect x="115" y="536" width="48" height="48" rx="4" fill="#A4A3C1"/>
+    <rect x="115" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+
+    <rect x="115" y="587" width="48" height="48" rx="4" fill="#93C4B1"/>
+    <rect x="115" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="118" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- Column 2 -->
+    <rect x="166" y="230" width="48" height="48" rx="4" fill="#DCB0BA"/>
+    <rect x="166" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="166" y="281" width="48" height="48" rx="4" fill="#CFB1B7"/>
+    <rect x="166" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="284" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="166" y="332" width="48" height="48" rx="4" fill="#C1B1B4"/>
+    <rect x="166" y="332" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="335" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="166" y="383" width="48" height="48" rx="4" fill="#B4B1B2"/>
+    <rect x="166" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="166" y="434" width="48" height="48" rx="4" fill="#A6B2AF"/>
+    <rect x="166" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="166" y="485" width="48" height="48" rx="4" fill="#99B2AD"/>
+    <rect x="166" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="488" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (2,6) out of place: C1ACC1 -->
+    <rect x="166" y="536" width="48" height="48" rx="4" fill="#C1ACC1"/>
+    <rect x="166" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+
+    <rect x="166" y="587" width="48" height="48" rx="4" fill="#7EB3A8"/>
+    <rect x="166" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="169" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- Column 3 -->
+    <rect x="217" y="230" width="48" height="48" rx="4" fill="#D0AEC6"/>
+    <rect x="217" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (3,1) out of place: 8BB2AA -->
+    <rect x="217" y="281" width="48" height="48" rx="4" fill="#8BB2AA"/>
+    <rect x="217" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+
+    <rect x="217" y="332" width="48" height="48" rx="4" fill="#B3AABB"/>
+    <rect x="217" y="332" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="335" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="217" y="383" width="48" height="48" rx="4" fill="#A4A8B5"/>
+    <rect x="217" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="217" y="434" width="48" height="48" rx="4" fill="#95A7B0"/>
+    <rect x="217" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="217" y="485" width="48" height="48" rx="4" fill="#86A5AA"/>
+    <rect x="217" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="488" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="217" y="536" width="48" height="48" rx="4" fill="#78A3A4"/>
+    <rect x="217" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="539" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="217" y="587" width="48" height="48" rx="4" fill="#69A19E"/>
+    <rect x="217" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="220" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- Column 4 -->
+    <rect x="268" y="230" width="48" height="48" rx="4" fill="#C4ABD3"/>
+    <rect x="268" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="268" y="281" width="48" height="48" rx="4" fill="#B4A7CA"/>
+    <rect x="268" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="284" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (4,2) out of place: 9FC1B0 -->
+    <rect x="268" y="332" width="48" height="48" rx="4" fill="#9FC1B0"/>
+    <rect x="268" y="332" width="48" height="48" rx="4" fill="url(#weave)"/>
+
+    <rect x="268" y="383" width="48" height="48" rx="4" fill="#949FB9"/>
+    <rect x="268" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="268" y="434" width="48" height="48" rx="4" fill="#849CB0"/>
+    <rect x="268" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- (4,5) out of place: D0B8AE -->
+    <rect x="268" y="485" width="48" height="48" rx="4" fill="#D0B8AE"/>
+    <rect x="268" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+
+    <rect x="268" y="536" width="48" height="48" rx="4" fill="#64949E"/>
+    <rect x="268" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="539" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="268" y="587" width="48" height="48" rx="4" fill="#549095"/>
+    <rect x="268" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="271" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <!-- Column 5 -->
+    <rect x="319" y="230" width="48" height="48" rx="4" fill="#B8A8E0"/>
+    <rect x="319" y="230" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="233" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+    <circle cx="343" cy="254" r="3" fill="#6B4E36"/>
+
+    <rect x="319" y="281" width="48" height="48" rx="4" fill="#A7A2D4"/>
+    <rect x="319" y="281" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="284" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="332" width="48" height="48" rx="4" fill="#959CC8"/>
+    <rect x="319" y="332" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="335" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="383" width="48" height="48" rx="4" fill="#8496BC"/>
+    <rect x="319" y="383" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="386" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="434" width="48" height="48" rx="4" fill="#7391B0"/>
+    <rect x="319" y="434" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="437" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="485" width="48" height="48" rx="4" fill="#628BA4"/>
+    <rect x="319" y="485" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="488" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="536" width="48" height="48" rx="4" fill="#508598"/>
+    <rect x="319" y="536" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="539" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+
+    <rect x="319" y="587" width="48" height="48" rx="4" fill="#3F7F8C"/>
+    <rect x="319" y="587" width="48" height="48" rx="4" fill="url(#weave)"/>
+    <rect x="322" y="590" width="42" height="42" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 2"/>
+    <circle cx="343" cy="611" r="3" fill="#6B4E36"/>
+
+    <!-- Arrow from lifted square to its swap target (4,5) -->
+    <path d="M166 372 Q258 300 280 466" fill="none" stroke="#5A4A3A" stroke-opacity="0.6" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+    <path d="M271 461 L281 472 L285 458" fill="none" stroke="#5A4A3A" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Lifted square (1,2): raised 8px, scaled 1.12 -->
+    <g filter="url(#lift)">
+      <g transform="translate(139 348) scale(1.12) translate(-24 -24)">
+        <rect width="48" height="48" rx="4" fill="#7498A7"/>
+        <rect width="48" height="48" rx="4" fill="url(#weave)"/>
+      </g>
+    </g>
+
+    <!-- Fingertip -->
+    <ellipse cx="139" cy="348" rx="23" ry="28" fill="#FFFFFF" fill-opacity="0.35" stroke="#5A4A3A" stroke-opacity="0.25" stroke-width="1"/>
+
+    <!-- Bottom bar -->
+    <circle cx="130" cy="812" r="26" fill="#FFFFFF" fill-opacity="0.6" stroke="#8A6E55" stroke-opacity="0.3" stroke-width="1"/>
+    <g transform="translate(130 812)">
+      <path d="M-8 -2 H4 A7 7 0 0 1 4 12 H-3" fill="none" stroke="#5A4A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-8 -2 L-3 -6.5 M-8 -2 L-3 2.5" fill="none" stroke="#5A4A3A" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <circle cx="215" cy="812" r="26" fill="#FFFFFF" fill-opacity="0.6" stroke="#8A6E55" stroke-opacity="0.3" stroke-width="1"/>
+    <g transform="translate(215 812)">
+      <path d="M0 -11 Q1.6 -1.6 11 0 Q1.6 1.6 0 11 Q-1.6 1.6 -11 0 Q-1.6 -1.6 0 -11Z" fill="#5A4A3A"/>
+      <path d="M9 -13 Q9.4 -9.4 13 -9 Q9.4 -8.6 9 -5 Q8.6 -8.6 5 -9 Q8.6 -9.4 9 -13Z" fill="#5A4A3A"/>
+    </g>
+
+    <circle cx="300" cy="812" r="26" fill="#FFFFFF" fill-opacity="0.6" stroke="#8A6E55" stroke-opacity="0.3" stroke-width="1"/>
+    <g transform="translate(300 812)">
+      <path d="M-11 -4 H-6 L1 -9 V9 L-6 4 H-11 Z" fill="#5A4A3A"/>
+      <path d="M5 -4 Q8 0 5 4 M8 -8 Q14 0 8 8" fill="none" stroke="#5A4A3A" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Home indicator -->
+    <rect x="170" y="852" width="90" height="5" rx="2.5" fill="#5A4A3A" fill-opacity="0.4"/>
+  </g>
+</svg>

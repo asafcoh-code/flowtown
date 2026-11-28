@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 900" width="430" height="900" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1433"/>
+      <stop offset="1" stop-color="#1C1F4A"/>
+    </linearGradient>
+    <radialGradient id="nebula">
+      <stop offset="0" stop-color="#6B5BD6" stop-opacity="0.45"/>
+      <stop offset="0.6" stop-color="#6B5BD6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#6B5BD6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#CFEFFF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#9FD8FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#9FD8FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="coralBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="430" height="900">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="27" y="27" width="376" height="846" rx="46" ry="46"/>
+    </clipPath>
+    <!-- star-node: glow, ring, white core -->
+    <g id="star">
+      <circle r="20" fill="url(#glow)"/>
+      <circle r="9" fill="#9FD8FF" fill-opacity="0.45"/>
+      <circle r="4.5" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- Phone body -->
+  <rect x="15" y="15" width="400" height="870" rx="56" ry="56" fill="#111"/>
+
+  <!-- Screen content -->
+  <g clip-path="url(#screenClip)">
+    <!-- Background -->
+    <rect x="27" y="27" width="376" height="846" fill="url(#bg)"/>
+    <circle cx="230" cy="330" r="260" fill="url(#nebula)"/>
+
+    <!-- Stars -->
+    <g fill="#FFFFFF">
+      <circle cx="48" cy="96" r="1.1" fill-opacity="0.5"/>
+      <circle cx="120" cy="58" r="0.7" fill-opacity="0.3"/>
+      <circle cx="372" cy="88" r="1.2" fill-opacity="0.6"/>
+      <circle cx="292" cy="150" r="0.8" fill-opacity="0.4"/>
+      <circle cx="62" cy="160" r="1.0" fill-opacity="0.6"/>
+      <circle cx="150" cy="140" r="0.6" fill-opacity="0.3"/>
+      <circle cx="205" cy="110" r="0.9" fill-opacity="0.5"/>
+      <circle cx="250" cy="85" r="0.7" fill-opacity="0.3"/>
+      <circle cx="395" cy="160" r="1.1" fill-opacity="0.5"/>
+      <circle cx="36" cy="210" r="0.8" fill-opacity="0.4"/>
+      <circle cx="400" cy="240" r="0.7" fill-opacity="0.3"/>
+      <circle cx="300" cy="180" r="0.8" fill-opacity="0.4"/>
+      <circle cx="30" cy="300" r="1.2" fill-opacity="0.6"/>
+      <circle cx="190" cy="260" r="0.7" fill-opacity="0.3"/>
+      <circle cx="400" cy="330" r="1.0" fill-opacity="0.5"/>
+      <circle cx="255" cy="300" r="0.6" fill-opacity="0.3"/>
+      <circle cx="45" cy="380" r="0.9" fill-opacity="0.45"/>
+      <circle cx="150" cy="395" r="1.1" fill-opacity="0.5"/>
+      <circle cx="260" cy="380" r="0.7" fill-opacity="0.35"/>
+      <circle cx="395" cy="400" r="0.8" fill-opacity="0.4"/>
+      <circle cx="30" cy="520" r="1.0" fill-opacity="0.5"/>
+      <circle cx="130" cy="520" r="0.6" fill-opacity="0.3"/>
+      <circle cx="245" cy="470" r="1.2" fill-opacity="0.6"/>
+      <circle cx="390" cy="460" r="0.9" fill-opacity="0.45"/>
+      <circle cx="40" cy="580" r="0.7" fill-opacity="0.35"/>
+      <circle cx="300" cy="585" r="1.0" fill-opacity="0.5"/>
+      <circle cx="385" cy="600" r="0.8" fill-opacity="0.4"/>
+      <circle cx="60" cy="650" r="1.1" fill-opacity="0.5"/>
+      <circle cx="230" cy="650" r="0.7" fill-opacity="0.3"/>
+      <circle cx="330" cy="650" r="0.9" fill-opacity="0.45"/>
+      <circle cx="105" cy="700" r="0.6" fill-opacity="0.3"/>
+      <circle cx="260" cy="705" r="1.2" fill-opacity="0.6"/>
+      <circle cx="380" cy="720" r="0.8" fill-opacity="0.4"/>
+      <circle cx="150" cy="720" r="0.7" fill-opacity="0.3"/>
+      <circle cx="50" cy="740" r="0.9" fill-opacity="0.4"/>
+      <circle cx="400" cy="130" r="0.8" fill-opacity="0.4"/>
+      <circle cx="100" cy="180" r="0.8" fill-opacity="0.4"/>
+      <circle cx="230" cy="160" r="0.6" fill-opacity="0.3"/>
+      <circle cx="385" cy="360" r="0.9" fill-opacity="0.45"/>
+      <circle cx="38" cy="430" r="0.7" fill-opacity="0.3"/>
+      <circle cx="100" cy="410" r="0.7" fill-opacity="0.35"/>
+      <circle cx="210" cy="380" r="0.6" fill-opacity="0.3"/>
+      <circle cx="140" cy="500" r="0.7" fill-opacity="0.3"/>
+      <circle cx="240" cy="500" r="0.6" fill-opacity="0.3"/>
+      <circle cx="60" cy="540" r="0.8" fill-opacity="0.4"/>
+      <circle cx="200" cy="560" r="0.9" fill-opacity="0.45"/>
+      <circle cx="350" cy="600" r="1.0" fill-opacity="0.5"/>
+      <circle cx="120" cy="640" r="0.6" fill-opacity="0.3"/>
+      <circle cx="250" cy="620" r="0.7" fill-opacity="0.3"/>
+      <circle cx="30" cy="660" r="0.9" fill-opacity="0.4"/>
+      <circle cx="395" cy="680" r="0.7" fill-opacity="0.3"/>
+      <circle cx="160" cy="760" r="0.8" fill-opacity="0.4"/>
+      <circle cx="300" cy="745" r="0.6" fill-opacity="0.3"/>
+      <circle cx="95" cy="275" r="0.7" fill-opacity="0.3"/>
+      <circle cx="300" cy="300" r="0.7" fill-opacity="0.3"/>
+      <circle cx="225" cy="250" r="0.6" fill-opacity="0.3"/>
+      <circle cx="330" cy="160" r="0.7" fill-opacity="0.35"/>
+      <circle cx="385" cy="190" r="0.6" fill-opacity="0.3"/>
+      <circle cx="385" cy="440" r="0.7" fill-opacity="0.3"/>
+    </g>
+
+    <!-- Top area: level pill -->
+    <rect x="60" y="92" width="118" height="36" rx="18" ry="18" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="119" y="116" text-anchor="middle" font-size="16" font-weight="500" fill="#FFFFFF" fill-opacity="0.9">Knot 14</text>
+
+    <!-- Target constellation preview (faint dotted outline) -->
+    <g opacity="0.25">
+      <g stroke="#FFFFFF" stroke-width="1" stroke-dasharray="2 3" fill="none">
+        <line x1="302" y1="112" x2="322" y2="100"/>
+        <line x1="322" y1="100" x2="344" y2="118"/>
+        <line x1="344" y1="118" x2="368" y2="104"/>
+      </g>
+      <g fill="#FFFFFF">
+        <circle cx="302" cy="112" r="2.5"/>
+        <circle cx="322" cy="100" r="2.5"/>
+        <circle cx="344" cy="118" r="2.5"/>
+        <circle cx="368" cy="104" r="2.5"/>
+      </g>
+    </g>
+
+    <!-- Teal threads (calm) -->
+    <g stroke="#5FE0C8" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.85">
+      <line x1="75" y1="470" x2="185" y2="455"/>
+      <line x1="165" y1="190" x2="265" y2="205"/>
+      <line x1="265" y1="205" x2="355" y2="270"/>
+      <line x1="265" y1="205" x2="215" y2="330"/>
+      <line x1="355" y1="270" x2="310" y2="405"/>
+      <line x1="310" y1="405" x2="355" y2="500"/>
+      <line x1="215" y1="330" x2="310" y2="405"/>
+      <line x1="185" y1="455" x2="355" y2="500"/>
+      <line x1="115" y1="335" x2="75" y2="470"/>
+      <line x1="355" y1="500" x2="170" y2="600"/>
+      <line x1="185" y1="455" x2="170" y2="600"/>
+      <line x1="165" y1="190" x2="70" y2="230"/>
+    </g>
+
+    <!-- Coral crossing threads (glowing; all three cross one another) -->
+    <g filter="url(#coralBlur)" stroke="#FF8A7A" stroke-width="3" stroke-linecap="round" fill="none">
+      <line x1="165" y1="190" x2="185" y2="455"/>
+      <line x1="70" y1="230" x2="215" y2="330"/>
+      <line x1="115" y1="335" x2="355" y2="270"/>
+    </g>
+
+    <!-- Dragged thread trail -->
+    <path d="M 330 555 Q 300 600 178 602" fill="none" stroke="#9FD8FF" stroke-width="1.5" stroke-dasharray="4 6" stroke-opacity="0.35"/>
+
+    <!-- Regular star-nodes -->
+    <use href="#star" transform="translate(70 230)"/>
+    <use href="#star" transform="translate(165 190)"/>
+    <use href="#star" transform="translate(265 205)"/>
+    <use href="#star" transform="translate(355 270)"/>
+    <use href="#star" transform="translate(115 335)"/>
+    <use href="#star" transform="translate(215 330)"/>
+    <use href="#star" transform="translate(310 405)"/>
+    <use href="#star" transform="translate(75 470)"/>
+    <use href="#star" transform="translate(185 455)"/>
+    <use href="#star" transform="translate(355 500)"/>
+
+    <!-- Dragged node with ripples and fingertip -->
+    <g transform="translate(170 600)">
+      <circle r="28" fill="url(#glow)"/>
+      <circle r="24" fill="none" stroke="#9FD8FF" stroke-width="1.5" stroke-opacity="0.5"/>
+      <circle r="36" fill="none" stroke="#9FD8FF" stroke-width="1.5" stroke-opacity="0.25"/>
+      <circle r="13" fill="#9FD8FF" fill-opacity="0.8"/>
+      <circle r="6.5" fill="#FFFFFF"/>
+    </g>
+    <ellipse cx="186" cy="622" rx="23" ry="28" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5"/>
+
+    <!-- Bottom bar: three round buttons -->
+    <g transform="translate(110 805)">
+      <circle r="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-6 -2 C-3 -8 6 -8 7 1 C7.5 5 4 7 1 6"/>
+        <path d="M-10 -5 L-6 -2 L-8.5 1.5"/>
+      </g>
+    </g>
+    <g transform="translate(215 805)">
+      <circle r="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-3.5 2.9 A6 6 0 1 1 3.5 2.9 V5 H-3.5 Z"/>
+        <path d="M-3 8 H3"/>
+      </g>
+    </g>
+    <g transform="translate(320 805)">
+      <circle r="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+      <path d="M-8 -3 H-4 L1 -7 V7 L-4 3 H-8 Z" fill="#FFFFFF"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+        <path d="M4 -3 Q7 0 4 3"/>
+        <path d="M7 -6 Q13 0 7 6"/>
+      </g>
+    </g>
+
+    <!-- Home indicator -->
+    <rect x="165" y="856" width="100" height="5" rx="2.5" ry="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Dynamic island -->
+  <rect x="160" y="40" width="110" height="30" rx="15" ry="15" fill="#000"/>
+
+  <!-- Status bar (white, 80% opacity) -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <text x="60" y="64" font-size="16" font-weight="600">9:41</text>
+    <rect x="330" y="58" width="3" height="6" rx="1" ry="1"/>
+    <rect x="335" y="55" width="3" height="9" rx="1" ry="1"/>
+    <rect x="340" y="52" width="3" height="12" rx="1" ry="1"/>
+    <rect x="345" y="49" width="3" height="15" rx="1" ry="1"/>
+    <rect x="360" y="54" width="18" height="8" rx="2" ry="2"/>
+    <rect x="386" y="56" width="2" height="6" rx="1" ry="1"/>
+  </g>
+  <rect x="357" y="51" width="28" height="14" rx="4" ry="4" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.2"/>
+</svg>
