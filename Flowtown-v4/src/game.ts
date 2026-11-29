@@ -123,7 +123,7 @@ export class GameSession {
         st.gameOver = null;
         for (const d of st.destinations) {
           d.overflowTime = 0;
-          if (go && d.id === go.destId) d.pins = Math.max(0, d.capacity - 2);
+          if (go && d.id === go.destId) d.pins = Math.max(d.assigned, d.capacity - 2);
         }
         audio.sfx('click');
         self.api.toast('Continuing in Endless mode', 'info');

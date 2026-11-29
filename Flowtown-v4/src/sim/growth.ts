@@ -562,7 +562,7 @@ function updateMalls(s: GameState, dt: number): void {
     if (d.overloadTime >= MALL_DOWNGRADE_SEC && d.level > 1) {
       d.level--;
       d.capacity = levelCfg(d).cap;
-      d.pins = Math.min(d.pins, d.capacity);
+      d.pins = Math.max(d.assigned, Math.min(d.pins, d.capacity)); // never drop shoppers a car is already fetching
       d.levelProgress = 0;
       d.overloadTime = 0;
       d.levelChangedAt = t;

@@ -210,8 +210,11 @@ function controlAt(f: Frame, tile: number): Control | null {
     d = degree(f.state, tile);
     f.deg.set(tile, d);
   }
+  // a built roundabout always behaves (and is driven) as a roundabout, even if erasing left it with < 3 roads:
+  // otherwise cars would cut straight across the drawn island
+  if (f.state.roads.specials?.[String(tile)] === 'roundabout') return 'roundabout';
   if (d < 3) return null;
-  return f.state.roads.specials?.[String(tile)] === 'roundabout' ? 'roundabout' : 'plain';
+  return 'plain';
 }
 
 /** Unloading bays of a mall door at its current level. */
@@ -643,10 +646,18 @@ function tryReroute(f: Frame, car: Car, house: House, dest: Destination): boolea
   const goals = toHome ? [houseTile(f, house)] : doorGoals(f, dest);
   const A = car.path[car.seg];
   const B = car.path[car.seg + 1];
-  if (A === undefined || B === undefined) return false;
+  if (A === undefined) return false;
 
   let goalIndex = 0;
-  if (edgeBetweenAny(state, A, B)) {
+  if (B === undefined) {
+    // parked on a single node (e.g. waiting at a mall door for a route home)
+    const p = pathToAny(f, A, goals);
+    if (!p || p.path.length < 2) return false;
+    car.path = p.path;
+    car.seg = 0;
+    car.t = 0;
+    goalIndex = p.goalIndex;
+  } else if (edgeBetweenAny(state, A, B)) {
     const rest = pathToAny(f, B, goals);
     if (!rest) return false;
     releaseSlot(car.id);
@@ -655,9 +666,14 @@ function tryReroute(f: Frame, car: Car, house: House, dest: Destination): boolea
     car.seg = 0; // t is kept
     goalIndex = rest.goalIndex;
   } else {
-    const snap = car.t < 0.5 ? A : B;
-    const p = pathToAny(f, snap, goals);
-    if (!p || p.path.length < 2) return false;
+    // restart from the nearer end of the vanished segment — but never from a roundabout centre (cars would be
+    // drawn crossing the island); prefer the other end in that case
+    const isRb = (n: number) => state.roads.specials[String(n)] === 'roundabout';
+    const order = car.t < 0.5 ? [A, B] : [B, A];
+    const cands = [...order.filter((n) => !isRb(n)), ...order.filter((n) => isRb(n))];
+    let p: AnyPath | null = null;
+    for (const c of cands) { p = pathToAny(f, c, goals); if (p && p.path.length >= 2) break; p = null; }
+    if (!p) return false;
     releaseSlot(car.id);
     leaveJunctions(car.id);
     car.path = p.path;
@@ -848,7 +864,19 @@ function passC(f: Frame, dt: number): void {
           retryAt.delete(car.id);
           continue;
         }
-        car.timer = RETRY_SEC;
+        // v4.0 fix: no route home right now (its road was erased). The shopper is already picked up, so the car is
+        // no longer "on the way" to the mall: free the bay, switch to toHome and wait at the door until passA
+        // (tryReroute) finds a route home.
+        releaseSlot(car.id);
+        car.path = [doorTileAt(f, dest, car.doorIdx)];
+        car.seg = 0;
+        car.t = 0;
+        car.v = 0;
+        car.timer = 0;
+        car.braking = false;
+        car.phase = 'toHome';
+        car.roadRev = -1; // force a reroute attempt
+        continue;
       }
       const pl = (pathless.get(car.id) ?? 0) + dt;
       pathless.set(car.id, pl);
