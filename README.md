@@ -2,12 +2,13 @@
 
 A traffic city-builder for Windows and the browser. Draw roads, connect houses to the malls of the same colour, and keep the traffic flowing as the city grows.
 
-**Play in your browser:** see the GitHub Pages link in the repository's About section (v5 at the root, v4.1 at `/v4.1/`, v4 at `/v4/`, v3 at `/v3/`, v2 at `/v2/`, v1 at `/v1/`).
+**Play in your browser:** see the GitHub Pages link in the repository's About section (v5.1 at the root, v5 at `/v5/`, v4.1 at `/v4.1/`, v4 at `/v4/`, v3 at `/v3/`, v2 at `/v2/`, v1 at `/v1/`).
 
 ## Versions
 | Version | Folder | Highlights |
 |---|---|---|
-| **v5** | `Flowtown-v5/` | Flat, sleek restyle (light rounded roads, long building shadows) and a planned city: colours arrive on a schedule, new malls are announced ahead as dashed lots, houses fill tidy street-grid neighbourhoods, and demand ramps smoothly from calm to demanding so good road design clearly pays off |
+| **v5.1** | `Flowtown-v5.1/` | Elevated road-coloured motorways, smooth roundabouts, cars keep their speed through free junctions (first-come priority when two meet) and around roundabouts, map capped at 56x32 |
+| v5 | `Flowtown-v5/` | Flat, sleek restyle (light rounded roads, long building shadows) and a planned city: colours arrive on a schedule, new malls are announced ahead as dashed lots, houses fill tidy street-grid neighbourhoods, and demand ramps smoothly from calm to demanding so good road design clearly pays off |
 | v4.1 | `Flowtown-v4.1/` | Performance update of v4 (same gameplay): ~2x faster drawing, ~90x cheaper mall-connection checks, near-zero CPU/GPU while paused |
 | v4 | `Flowtown-v4/` | Classic (game over) / Endless switch and a God-mode toggle in-game, colour neighbourhoods with scattered 3x3 malls that change shape as they grow, curved motorways, big roundabouts cars drive around, deferred road deletion, houses proportional to malls, 5 colours |
 | v3 | `Flowtown-v3/` | Realistic junctions (all-way stops vs roundabouts), working traffic heat map, shoppers shown as people with pickup animations, mall alerts with off-screen arrows, a new look for every mall level, bridges/tunnels only where the map needs them, no traffic lights |
@@ -21,11 +22,11 @@ A traffic city-builder for Windows and the browser. Draw roads, connect houses t
 
 ## Run locally
 ```
-cd Flowtown-v5
+cd Flowtown-v5.1
 npm install
 npm run dev
 ```
-Build a Windows .exe with `npm run build` and then `npx electron-packager . "Flowtown v5" --platform=win32 --arch=x64 --out=release`.
+Build a Windows .exe with `npm run build` and then `npx electron-packager . "Flowtown v5.1" --platform=win32 --arch=x64 --out=release`.
 
 Built with TypeScript, Canvas 2D, Vite and Electron.
 
