@@ -24,7 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build v4.1 (site root)
+      - name: Build v5 (site root)
+        working-directory: Flowtown-v5
+        run: npm ci --ignore-scripts && npx vite build
+      - name: Build v4.1 (/v4.1/)
         working-directory: Flowtown-v4.1
         run: npm ci --ignore-scripts && npx vite build
       - name: Build v4 (/v4/)
@@ -41,8 +44,9 @@ jobs:
         run: npm ci --ignore-scripts && npx vite build
       - name: Assemble site
         run: |
-          mkdir -p _site/v1 _site/v2 _site/v3 _site/v4
-          cp -r Flowtown-v4.1/dist/. _site/
+          mkdir -p _site/v1 _site/v2 _site/v3 _site/v4 _site/v4.1
+          cp -r Flowtown-v5/dist/. _site/
+          cp -r Flowtown-v4.1/dist/. _site/v4.1/
           cp -r Flowtown-v4/dist/. _site/v4/
           cp -r Flowtown-v3/dist/. _site/v3/
           cp -r Flowtown-v2/dist/. _site/v2/
