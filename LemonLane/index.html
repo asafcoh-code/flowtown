@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemon Lane</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="logo"><svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+        <ellipse cx="22" cy="21" rx="19" ry="14" fill="#FFD43B" stroke="#5B4636" stroke-width="3"/>
+        <ellipse cx="3.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+        <ellipse cx="40.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+        <ellipse cx="14" cy="14" rx="5" ry="2.6" fill="#FFF3B8" transform="rotate(-22 14 14)"/>
+        <path d="M24 9 Q30 1 38 4 Q32 12 24 9 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>Lemon Lane</div>
+    <div id="day-label" class="chip"></div>
+    <button id="loc-btn" class="chip chip-btn"></button>
+    <div class="spacer"></div>
+    <div id="cash" class="chip chip-cash"></div>
+    <div id="rep" class="chip"></div>
+    <div id="weather" class="chip chip-sky"></div>
+    <button id="menu-btn" class="chip chip-btn" title="Menu">☰</button>
+  </header>
+  <main id="main">
+    <section id="scene-wrap"><div id="scene"></div><div id="scene-overlay"></div></section>
+    <aside id="panel" class="card">
+      <nav class="tabs"><button class="tab active" data-tab="plan">Plan</button><button class="tab" data-tab="supplies">Supplies</button><button class="tab" data-tab="upgrades">Upgrades</button><button class="tab" data-tab="goals">Goals</button></nav>
+      <div id="panel-body"></div>
+      <div id="panel-foot"><button id="open-btn" class="btn btn-primary btn-big">Open Stand ▶</button></div>
+    </aside>
+  </main>
+  <footer id="bottombar">
+    <div id="speed"><button class="btn btn-small speed active" data-speed="1">1×</button><button class="btn btn-small speed" data-speed="2">2×</button><button class="btn btn-small speed" data-speed="4">4×</button><button id="skip-btn" class="btn btn-small">Skip ⏭</button></div>
+    <div id="news" class="ticker"></div>
+    <div id="live" class="funnel"></div>
+  </footer>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemon Lane — Option B · Pop Diorama</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#0E1330;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:18px;padding:24px;font-variant-numeric:tabular-nums}
+.frame{position:relative;width:1280px;height:800px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#2B3770 0%,#1B2140 55%,#131936 100%);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.glass{background:linear-gradient(180deg,rgba(40,48,96,.8),rgba(24,30,64,.8));border:1px solid rgba(255,255,255,.1);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cap{color:#9AA6D6;font-size:15px;letter-spacing:.01em}
+
+/* HUD */
+.hud{position:absolute;left:16px;right:16px;top:16px;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;margin-right:10px}
+.word{font-weight:900;font-size:18px;letter-spacing:.08em}
+.word i{font-style:normal;color:#FFD60A}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.chip.coral{background:#FF5D5D;border-color:#FF5D5D;color:#fff;box-shadow:0 4px 14px rgba(255,93,93,.35)}
+.chip.sun{background:rgba(255,160,60,.16);border-color:rgba(255,160,60,.4);color:#FFD79A}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block}
+.spacer{flex:1}
+.cash{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:12px;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.45)}
+.cash b{font-size:20px;font-weight:800;color:#FFD60A}
+.coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3A3,#FFD60A 55%,#C99A00);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.stars{font-size:16px;color:#FFD60A;letter-spacing:2px}
+.stars em{font-style:normal;color:rgba(255,255,255,.22)}
+.muted{color:#A9B3DC;font-size:12px;font-weight:600}
+
+/* Panels */
+.panel{position:absolute;top:88px;height:616px;padding:16px;display:flex;flex-direction:column;gap:14px;z-index:4}
+.left{left:16px;width:272px}
+.right{right:16px;width:256px}
+.ph{display:flex;align-items:center;gap:10px}
+.ptitle{font-size:17px;font-weight:800}
+.psub{font-size:12px;color:#A9B3DC;margin-top:2px}
+.ph .chip{margin-left:auto;height:24px;font-size:11px;padding:0 9px}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px}
+.sec{border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8E9AC9;margin-bottom:8px}
+.brow{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:8px;font-size:12.5px;margin-bottom:7px;font-weight:600}
+.brow b{text-align:right;font-weight:700;color:#DDE3FF}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px}
+.flavor{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;margin-top:4px}
+.price{display:flex;align-items:center;justify-content:space-between}
+.pval{font-size:26px;font-weight:900;color:#FFD60A}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;font:700 18px/1 "Inter","Segoe UI",system-ui,sans-serif;cursor:pointer}
+.stepper span{font-weight:800;font-size:16px;min-width:8px;text-align:center}
+.mix{display:flex;flex-direction:column}
+.donut{display:flex;align-items:center;gap:14px}
+.legend{list-style:none;display:flex;flex-direction:column;gap:7px;flex:1;font-size:12.5px;font-weight:600}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend li span.sw{width:10px;height:10px;border-radius:3px}
+.legend li b{margin-left:auto;font-weight:800}
+
+/* Upgrades */
+.up{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.up .nm{font-size:13.5px;font-weight:800}
+.up .ds{font-size:11px;color:#A9B3DC;margin-top:2px;line-height:1.3}
+.buy{margin-left:auto;flex:none;height:28px;padding:0 10px;border-radius:9px;border:0;background:#FFD60A;color:#1B2140;font:800 12px/1 "Inter","Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.buy.own{background:rgba(20,184,166,.18);color:#5EEAD4;border:1px solid rgba(20,184,166,.5)}
+.trend{margin-top:auto;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,93,93,.22),rgba(124,92,255,.22));border:1px solid rgba(255,255,255,.12)}
+.trend .big{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-top:8px}
+.trend .tag{background:#FF5D5D;border-radius:8px;padding:3px 7px;font-size:12px}
+.trend svg{width:100%;height:44px;margin-top:8px}
+.trend p{font-size:11px;color:#D5DBF5;margin-top:4px}
+
+/* Map */
+.map{position:absolute;left:304px;top:88px;width:688px;height:616px;z-index:2}
+.map svg{position:absolute;left:0;top:0;width:688px;height:616px;overflow:visible}
+.locked{filter:saturate(.22) brightness(.92)}
+.pill{position:absolute;transform:translate(-50%,-100%);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite;z-index:3}
+.pill.lemon{background:#FFD60A;color:#1B2140}
+.pill.coral{background:#FF5D5D;color:#fff}
+.pill.lock{background:rgba(20,26,56,.88);color:#fff;border:1px solid rgba(255,255,255,.16);font-weight:700}
+.dname{position:absolute;transform:translate(-50%,-50%);padding:4px 7px;border-radius:6px;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#fff;background:rgba(15,20,45,.6);white-space:nowrap;z-index:3}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+
+/* Bottom bar */
+.bottom{position:absolute;left:16px;right:16px;top:720px;height:64px;display:flex;align-items:center;gap:14px;padding:0 16px;z-index:5}
+.seg{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:3px}
+.seg button{height:34px;min-width:48px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#C9D1F2;font:800 14px/1 "Inter","Segoe UI",system-ui,sans-serif;cursor:pointer}
+.seg button.on{background:#FFD60A;color:#1B2140;box-shadow:0 4px 12px rgba(255,214,10,.3)}
+.stock{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#C9D1F2;font-weight:600}
+.stock b{color:#fff;font-weight:800}
+.start{margin-left:auto;height:52px;width:260px;border:0;border-radius:16px;background:#FFD60A;color:#1B2140;font:900 19px/1 "Inter","Segoe UI",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 26px rgba(255,214,10,.38),inset 0 -3px 0 rgba(0,0,0,.14)}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Top HUD -->
+  <header class="hud glass">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <ellipse cx="14" cy="15" rx="11" ry="8.5" fill="#FFD60A" transform="rotate(-25 14 15)"/>
+        <ellipse cx="11" cy="12.5" rx="3" ry="1.6" fill="#FFF3A3" opacity=".7" transform="rotate(-25 11 12.5)"/>
+        <path d="M17 6c2-1 4 0 5 2-2 .5-4 0-5-2z" fill="#7BD389"/>
+      </svg>
+      <span class="word">LEMON<i> LANE</i></span>
+    </div>
+    <span class="chip">Day 14 · Summer</span>
+    <span class="spacer"></span>
+    <div class="cash"><span class="coin"></span><b>$1,284</b></div>
+    <span class="chip" title="Reputation"><span class="stars">★★★★<em>★</em></span><span class="muted">4/5</span></span>
+    <span class="chip sun">☀ 33° Heatwave</span>
+    <span class="chip coral"><span class="dot"></span>Rival: Fizz Co.</span>
+  </header>
+
+  <!-- Left panel: Beach Stand -->
+  <aside class="panel left glass">
+    <div class="ph">
+      <div class="ico" style="background:rgba(255,214,10,.16)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#FFD60A"/><path d="M3 5h18l-1.5 4h-15z" fill="#FFFFFF"/><path d="M6 5l2 4M10 5l2 4M14 5l2 4M18 5l-1 2" stroke="#FF5D5D" stroke-width="1.6"/></svg>
+      </div>
+      <div>
+        <div class="ptitle">Beach Stand</div>
+        <div class="psub">Lvl 3 · 2 helpers · Sunny</div>
+      </div>
+      <span class="chip" style="background:rgba(20,184,166,.2);border-color:rgba(20,184,166,.5);color:#5EEAD4">Open</span>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">Recipe</div>
+      <div class="brow"><span>Lemons</span><div class="track"><i style="width:80%;background:#FFD60A"></i></div><b>8</b></div>
+      <div class="brow"><span>Sugar</span><div class="track"><i style="width:60%;background:#F5F7FF"></i></div><b>3</b></div>
+      <div class="brow"><span>Ice</span><div class="track"><i style="width:45%;background:#14B8A6"></i></div><b>2</b></div>
+      <div class="flavor"><span style="width:62px;color:#A9B3DC">Flavor</span><span class="chip coral" style="height:24px;font-size:11.5px;padding:0 9px">🍓 Strawberry</span></div>
+    </div>
+
+    <div class="sec price">
+      <div>
+        <div class="lbl" style="margin-bottom:4px">Price</div>
+        <div class="pval">$1.80</div>
+      </div>
+      <div class="stepper"><button aria-label="Decrease">−</button><span>$1.80</span><button aria-label="Increase">+</button></div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">Last 5 days</div>
+      <svg viewBox="0 0 240 92" width="240" height="92" aria-hidden="true">
+        <line x1="4" y1="78" x2="236" y2="78" stroke="rgba(255,255,255,.14)"/>
+        <rect x="10" y="34" width="30" height="44" rx="6" fill="#14B8A6" opacity=".85"/>
+        <rect x="56" y="32" width="30" height="46" rx="6" fill="#14B8A6" opacity=".85"/>
+        <rect x="102" y="37" width="30" height="41" rx="6" fill="#14B8A6" opacity=".85"/>
+        <rect x="148" y="19" width="30" height="59" rx="6" fill="#14B8A6" opacity=".85"/>
+        <rect x="194" y="25" width="30" height="53" rx="6" fill="#FFD60A"/>
+        <g font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+          <text x="25" y="30" fill="#DDE3FF">42</text>
+          <text x="71" y="28" fill="#DDE3FF">58</text>
+          <text x="117" y="33" fill="#DDE3FF">51</text>
+          <text x="163" y="15" fill="#DDE3FF">74</text>
+          <text x="209" y="21" fill="#FFD60A">66</text>
+          <text x="25" y="90" fill="#8E9AC9">D10</text>
+          <text x="71" y="90" fill="#8E9AC9">D11</text>
+          <text x="117" y="90" fill="#8E9AC9">D12</text>
+          <text x="163" y="90" fill="#8E9AC9">D13</text>
+          <text x="209" y="90" fill="#FFD60A">D14</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sec mix">
+      <div class="lbl">Customer mix</div>
+      <div class="donut">
+        <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
+          <g transform="rotate(-90 48 48)" fill="none" stroke-width="14">
+            <circle cx="48" cy="48" r="34" stroke="rgba(255,255,255,.08)"/>
+            <circle cx="48" cy="48" r="34" stroke="#FFD60A" stroke-dasharray="74.77 213.63" stroke-dashoffset="0"/>
+            <circle cx="48" cy="48" r="34" stroke="#14B8A6" stroke-dasharray="42.73 213.63" stroke-dashoffset="-74.77"/>
+            <circle cx="48" cy="48" r="34" stroke="#FF5D5D" stroke-dasharray="64.09 213.63" stroke-dashoffset="-117.5"/>
+            <circle cx="48" cy="48" r="34" stroke="#7C5CFF" stroke-dasharray="32.04 213.63" stroke-dashoffset="-181.59"/>
+          </g>
+          <text x="48" y="46" text-anchor="middle" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="15" font-weight="800" fill="#fff">412</text>
+          <text x="48" y="58" text-anchor="middle" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="8" font-weight="700" fill="#8E9AC9">CUSTOMERS</text>
+        </svg>
+        <ul class="legend">
+          <li><span class="sw" style="background:#FFD60A"></span>Kids<b>35%</b></li>
+          <li><span class="sw" style="background:#14B8A6"></span>Joggers<b>20%</b></li>
+          <li><span class="sw" style="background:#FF5D5D"></span>Tourists<b>30%</b></li>
+          <li><span class="sw" style="background:#7C5CFF"></span>Foodies<b>15%</b></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Map -->
+  <div class="map" id="map">
+    <svg viewBox="0 0 688 616" width="688" height="616" aria-label="Isometric city map">
+      <g id="world"></g>
+    </svg>
+  </div>
+
+  <!-- Right panel: Upgrades -->
+  <aside class="panel right glass">
+    <div class="ph">
+      <div>
+        <div class="ptitle">Upgrades</div>
+        <div class="psub">Spend cash to grow the chain</div>
+      </div>
+    </div>
+
+    <div class="up">
+      <div class="ico" style="background:rgba(255,214,10,.16)"><svg viewBox="0 0 24 24"><path d="M7 7h10l-2 13H9z" fill="#FFD60A"/><rect x="5" y="3.5" width="14" height="3.5" rx="1.2" fill="#fff"/></svg></div>
+      <div>
+        <div class="nm">Power Juicer</div>
+        <div class="ds">Faster squeezing, +25% output</div>
+      </div>
+      <button class="buy own">✓ Owned</button>
+    </div>
+
+    <div class="up">
+      <div class="ico" style="background:rgba(20,184,166,.18)"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="#14B8A6"/><path d="M4 8l8 4 8-4M12 12v8" stroke="#D8FFF8" fill="none" stroke-width="1.4"/></svg></div>
+      <div>
+        <div class="nm">Ice Cooler</div>
+        <div class="ds">Keeps cups cold on hot days</div>
+      </div>
+      <button class="buy">$220</button>
+    </div>
+
+    <div class="up">
+      <div class="ico" style="background:rgba(255,93,93,.18)"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z" fill="#FF5D5D"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0z" fill="#fff" opacity=".7"/><path d="M12 12v8.5" stroke="#fff" stroke-width="1.6"/></svg></div>
+      <div>
+        <div class="nm">Parasol</div>
+        <div class="ds">Shade for the heatwave</div>
+      </div>
+      <button class="buy">$90</button>
+    </div>
+
+    <div class="up">
+      <div class="ico" style="background:rgba(124,92,255,.2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#A796FF"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7z" fill="#A796FF"/></svg></div>
+      <div>
+        <div class="nm">Hire Helper</div>
+        <div class="ds">Serves 2× faster</div>
+      </div>
+      <button class="buy">$40/day</button>
+    </div>
+
+    <div class="up">
+      <div class="ico" style="background:rgba(255,93,93,.14)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="10" rx="5" fill="none" stroke="#FF5D5D" stroke-width="2.2"/><path d="M8 11h8" stroke="#FFD60A" stroke-width="2"/></svg></div>
+      <div>
+        <div class="nm">Neon Sign</div>
+        <div class="ds">+15% foot traffic at dusk</div>
+      </div>
+      <button class="buy">$300</button>
+    </div>
+
+    <div class="trend">
+      <div class="lbl" style="margin-bottom:0">Trends this week</div>
+      <div class="big"><span>🍓 Strawberry</span><span class="tag">+30%</span></div>
+      <svg viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,36 30,31 60,33 90,22 120,24 150,15 185,12 220,5 220,44 0,44" fill="#FF5D5D" opacity=".28"/>
+        <polyline points="0,36 30,31 60,33 90,22 120,24 150,15 185,12 220,5" fill="none" stroke="#FFD60A" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <p>Brew Strawberry flavor to ride the wave.</p>
+    </div>
+  </aside>
+
+  <!-- Bottom bar -->
+  <footer class="bottom glass">
+    <div class="seg" role="group" aria-label="Game speed">
+      <button class="on">1×</button>
+      <button>2×</button>
+      <button>4×</button>
+    </div>
+    <div class="stock">
+      <span>Stock</span>
+      <span class="chip" style="height:26px;font-size:12px">🍋 Lemons <b>24</b></span>
+      <span class="chip" style="height:26px;font-size:12px">Sugar <b>12</b></span>
+      <span class="chip" style="height:26px;font-size:12px">Ice <b>9</b></span>
+      <span class="chip" style="height:26px;font-size:12px">🍓 Strawberry <b>6</b></span>
+    </div>
+    <button class="start">Start Day ▶</button>
+  </footer>
+</div>
+
+<p class="cap">Option B — Pop Diorama: bright isometric mini-city, run a chain of stands across districts.</p>
+
+<script>
+(function(){
+  const OX=344, OY=160, TW=30, TH=15, ZH=22;
+  const f=n=>n.toFixed(1);
+  const P=(x,y,z=0)=>[OX+(x-y)*TW, OY+(x+y)*TH-z*ZH];
+  const pts=a=>a.map(p=>P(p[0],p[1],p[2]).map(f).join(',')).join(' ');
+  const EDGE='stroke="#0A0F2C" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"';
+  const poly=(a,fill,edge=true)=>`<polygon points="${pts(a)}" fill="${fill}" ${edge?EDGE:''}/>`;
+  const circ=(p,r,fill,extra='')=>{const q=P(p[0],p[1],p[2]);return `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${r}" fill="${fill}" ${extra}/>`;};
+  const line=(a,b,stroke,w,extra='')=>{const p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]);return `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;};
+
+  // Raised iso box: right face (+x) dark, left face (+y) mid, top light
+  const box=(x0,x1,y0,y1,zb,zt,c)=>
+    poly([[x1,y0,zt],[x1,y1,zt],[x1,y1,zb],[x1,y0,zb]],c.r)+
+    poly([[x0,y1,zt],[x1,y1,zt],[x1,y1,zb],[x0,y1,zb]],c.l)+
+    poly([[x0,y0,zt],[x1,y0,zt],[x1,y1,zt],[x0,y1,zt]],c.t);
+
+  const faceL=(x0,x1,y1,zb,zt)=>(u,v)=>[x0+(x1-x0)*u, y1, zb+(zt-zb)*v];
+  const faceR=(x1,y0,y1,zb,zt)=>(u,v)=>[x1, y0+(y1-y0)*u, zb+(zt-zb)*v];
+  const quad=(fn,u1,u2,v1,v2,fill,edge=false)=>poly([fn(u1,v1),fn(u2,v1),fn(u2,v2),fn(u1,v2)],fill,edge);
+  const windows=(fn,fill)=>{let s='';for(const [u1,u2] of [[.14,.4],[.6,.86]])for(const [v1,v2] of [[.2,.38],[.48,.66],[.76,.92]])s+=quad(fn,u1,u2,v1,v2,fill);return s;};
+  const shadow=(x0,x1,y0,y1,z)=>poly([[x0+.02,y0+.02,z],[x1+.22,y0+.02,z],[x1+.22,y1+.22,z],[x0+.02,y1+.22,z]],'rgba(6,10,28,.26)',false);
+
+  function house(x,y,z,roof){
+    const s=0.8;
+    let o=shadow(x,x+s,y,y+s,z);
+    o+=box(x,x+s,y,y+s,z,z+0.6,{t:'#FFF8EC',l:'#EFDDC0',r:'#CDB38C'});
+    o+=quad(faceL(x,x+s,y+s,z,z+0.6),.38,.62,0,.36,'#7A4B2E');
+    o+=quad(faceR(x+s,y,y+s,z,z+0.6),.3,.7,.3,.6,'#9AC8E8');
+    const B=[x+s+.06,y-.06,z+.6],C=[x+s+.06,y+s+.06,z+.6],D=[x-.06,y+s+.06,z+.6],M=[x+.4,y+.4,z+1.15];
+    o+=poly([B,C,M],roof.r)+poly([D,C,M],roof.l);
+    return o;
+  }
+
+  function tree(x,y,z){
+    let o=circ([x+.12,y+.12,z],9,'rgba(6,10,28,.22)');
+    o+=box(x-.05,x+.05,y-.05,y+.05,z,z+.45,{t:'#A46A43',l:'#7B4A2C',r:'#5E3620'});
+    o+=circ([x,y,z+.9],12,'#1F7F47','stroke="#0A2A18" stroke-opacity=".25" stroke-width=".7"');
+    o+=circ([x-.12,y-.12,z+1.0],7.5,'#52C97E');
+    return o;
+  }
+
+  function stand(x,y,z,c,s=0.7){
+    const m=0.08;
+    let o=shadow(x,x+s,y,y+s,z);
+    o+=box(x,x+s,y,y+s,z,z+0.55,{t:c.t,l:c.l,r:c.r});
+    o+=circ([x+s/2,y+s,z+0.27],5,'#FFF27A','stroke="#B98A00" stroke-width=".8"');
+    const ax0=x-m,ax1=x+s+m,ay0=y-m,ay1=y+s+m,az0=z+0.55,az1=z+0.8;
+    o+=box(ax0,ax1,ay0,ay1,az0,az1,{t:'#FFFFFF',l:'#F1F3FA',r:'#DCE0EE'});
+    const fl=faceL(ax0,ax1,ay1,az0,az1), fr=faceR(ax1,ay0,ay1,az0,az1);
+    for(let i=0;i<6;i+=2){
+      o+=quad(fl,i/6,(i+1)/6,0,1,c.aw)+quad(fr,i/6,(i+1)/6,0,1,c.aw);
+    }
+    return o;
+  }
+
+  function umbrella(x,y,z,col){
+    let o=circ([x+.12,y+.12,z],7,'rgba(6,10,28,.22)');
+    o+=line([x,y,z],[x,y,z+.95],'#F4F7FF',1.6);
+    const c=P(x,y,z+1.0);
+    o+=`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="12.5" fill="${col}" stroke="#0A0F2C" stroke-opacity=".25" stroke-width=".7"/>`;
+    o+=`<circle cx="${f(c[0]-4)}" cy="${f(c[1]-4)}" r="4.5" fill="#fff" opacity=".4"/>`;
+    return o;
+  }
+
+  function tent(x,y,z,c){
+    const s=0.7;
+    const B=[x+s,y,z],C=[x+s,y+s,z],D=[x,y+s,z],M=[x+s/2,y+s/2,z+.85];
+    let o=shadow(x,x+s,y,y+s,z);
+    o+=poly([B,C,M],c.r)+poly([D,C,M],c.l);
+    o+=poly([[x+s/2,y+s,z],[x+s/2+.08,y+s,z],[x+s/2,y+s/2+.02,z+.85]],'#FFFFFF',false);
+    return o;
+  }
+
+  function wheel(cx,cy,zc,r){
+    const cols=['#FFD60A','#14B8A6','#FF5D5D','#7C5CFF'];
+    let o=line([cx-.35,cy,0.5],[cx,cy,zc],'#EDE9FF',1.6)+line([cx+.35,cy,0.5],[cx,cy,zc],'#EDE9FF',1.6);
+    const rim=[];
+    for(let i=0;i<=48;i++){const t=i/48*2*Math.PI;rim.push(P(cx+r*Math.cos(t),cy,zc+r*Math.sin(t)));}
+    o+=`<polyline points="${rim.map(q=>f(q[0])+','+f(q[1])).join(' ')}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>`;
+    const h=P(cx,cy,zc);
+    for(let k=0;k<8;k++){
+      const t=k/8*2*Math.PI;
+      const q=P(cx+r*Math.cos(t),cy,zc+r*Math.sin(t));
+      o+=`<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".9"/>`;
+    }
+    for(let k=0;k<8;k++){
+      const t=k/8*2*Math.PI;
+      const q=P(cx+r*Math.cos(t),cy,zc+r*Math.sin(t));
+      o+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="3.8" fill="${cols[k%4]}" stroke="#fff" stroke-width=".9"/>`;
+    }
+    o+=`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="3" fill="#fff"/>`;
+    return o;
+  }
+
+  function building(x0,x1,y0,y1,base,h){
+    const zt=base+h;
+    return box(x0,x1,y0,y1,base,zt,{t:'#EEF2FF',l:'#C5CDE8',r:'#8F9AC4'})
+      + windows(faceL(x0,x1,y1,base,zt),'#4A5A92')
+      + windows(faceR(x1,y0,y1,base,zt),'#3C4A7E');
+  }
+
+  // ---------- Scene ----------
+  let s='';
+  // Base plinth
+  s+=box(-0.4,11.4,-0.4,11.4,-0.9,0,{t:'#2A3868',l:'#1D2852',r:'#151D40'});
+  // Roads (flat asphalt)
+  s+=poly([[4,0,0],[7,0,0],[7,11,0],[4,11,0]],'#3A4256',false);
+  s+=poly([[0,4,0],[11,4,0],[11,7,0],[0,7,0]],'#3A4256',false);
+  // Lane dashes
+  const dash=(a,b)=>line([a[0],a[1],0],[b[0],b[1],0],'#FFFFFF','1.4','stroke-opacity=".55" stroke-dasharray="4 5"');
+  s+=dash([5.5,0.2],[5.5,4.2])+dash([5.5,6.8],[5.5,10.8])+dash([0.2,5.5],[4.2,5.5])+dash([6.8,5.5],[10.8,5.5]);
+
+  // Suburbs (back-left), top z=1
+  s+=box(0,4,0,4,0,1,{t:'#8EE39A',l:'#5CBE6E',r:'#3C9E55'});
+  s+=shadow(0,4,0,4,1).replace('rgba(6,10,28,.26)','rgba(6,10,28,0)');
+  s+=house(0.4,0.4,1,{l:'#0FA293',r:'#0B7A6E'});
+  s+=house(1.9,0.4,1,{l:'#E84848',r:'#B43535'});
+  s+=tree(3.3,0.9,1);
+  s+=house(0.4,2.1,1,{l:'#6A4BE0',r:'#4C33B0'});
+  s+=tree(1.6,1.7,1);
+  s+=house(1.9,2.1,1,{l:'#F2B705',r:'#B98900'});
+  s+=stand(3.0,3.0,1,{t:'#FFF3A3',l:'#FFD60A',r:'#D9A800',aw:'#FF5D5D'});
+
+  // Summer Fest plaza (center, grape), top z=0.5
+  s+=box(4.5,6.5,4.5,6.5,0,0.5,{t:'#B7A2FF',l:'#7C5CFF',r:'#553BD1'});
+  s+=line([5.1,5.5,0.5],[5.5,5.5,2.2],'#EDE9FF',1.6)+line([5.9,5.5,0.5],[5.5,5.5,2.2],'#EDE9FF',1.6);
+  s+=tent(4.6,4.6,0.5,{l:'#FF5D5D',r:'#C93E3E'});
+  s+=tent(5.8,5.8,0.5,{l:'#14B8A6',r:'#0B8A7D'});
+  s+=wheel(5.5,5.5,2.2,1.0);
+
+  // Downtown (back-right), top z=1, locked
+  let dt='';
+  dt+=box(7,11,0,4,0,1,{t:'#B9C4E6',l:'#8792B8',r:'#5E6A94'});
+  const bl=[[7.3,8.5,0.3,1.5,2.6],[8.8,10.0,0.3,1.4,1.7],[7.3,8.4,2.1,3.5,1.4],[8.8,10.3,2.0,3.6,3.2]];
+  bl.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2]));
+  for(const b of bl) dt+=building(b[0],b[1],b[2],b[3],1,b[4]);
+  s+=`<g class="locked">${dt}</g>`;
+
+  // Park (front-left), top z=1
+  s+=box(0,4,7,11,0,1,{t:'#63CC7A',l:'#42A85C',r:'#2D8247'});
+  s+=poly([[1.0,8.9,1],[1.5,8.4,1],[2.4,8.4,1],[2.8,8.9,1],[2.4,9.8,1],[1.4,9.8,1],[1.0,9.4,1]],'#4FC3F7','');
+  s+=poly([[1.4,8.9,1],[1.8,8.65,1],[2.2,8.9,1],[1.8,9.2,1]],'#A8E6FF',false);
+  s+=tree(0.5,7.6,1)+tree(3.4,7.6,1)+tree(3.4,10.3,1)+tree(0.5,9.9,1);
+  s+=stand(3.0,8.5,1,{t:'#FFF3A3',l:'#FFD60A',r:'#D9A800',aw:'#FF5D5D'});
+
+  // Beach (front-right), sand top z=0.5
+  s+=box(7,11,7,11,0,0.5,{t:'#FBE3AE',l:'#EBC47E',r:'#C99A52'});
+  s+=poly([[10.2,7,.5],[11,7,.5],[11,11,.5],[10.2,11,.5]],'#2BB5E8',false);
+  s+=poly([[10.4,7.6,.5],[10.9,7.6,.5],[10.9,7.75,.5],[10.4,7.75,.5]],'#8BDDF8',false);
+  s+=poly([[10.3,8.8,.5],[10.8,8.8,.5],[10.8,8.95,.5],[10.3,8.95,.5]],'#8BDDF8',false);
+  s+=poly([[10.4,10.1,.5],[10.9,10.1,.5],[10.9,10.25,.5],[10.4,10.25,.5]],'#8BDDF8',false);
+  s+=umbrella(7.7,7.8,0.5,'#FF5D5D');
+  s+=umbrella(8.9,7.9,0.5,'#14B8A6');
+  s+=umbrella(9.5,9.2,0.5,'#FFD60A');
+  s+=stand(7.3,9.0,0.5,{t:'#FFB3B3',l:'#FF5D5D',r:'#C73F3F',aw:'#7C5CFF'},0.6);
+  s+=stand(8.4,10.1,0.5,{t:'#FFF3A3',l:'#FFD60A',r:'#D9A800',aw:'#FF5D5D'});
+
+  // Customers walking the roads
+  const dots=[[5.5,1.3,'#FFD60A'],[5.5,2.7,'#FF5D5D'],[5.5,8.4,'#14B8A6'],[5.5,9.9,'#7C5CFF'],[2.1,5.5,'#FFD60A'],[3.6,5.5,'#FF5D5D'],[8.2,5.5,'#14B8A6'],[9.8,5.5,'#FFD60A'],[6.4,10.2,'#FF5D5D'],[4.6,6.3,'#7C5CFF']];
+  for(const d of dots) s+=circ([d[0],d[1],0.05],3.4,d[2],'stroke="#FFFFFF" stroke-width="1"');
+
+  document.getElementById('world').innerHTML=s;
+
+  // ---------- HTML overlays ----------
+  const map=document.getElementById('map');
+  const pill=(x,y,z,html,cls)=>{const q=P(x,y,z);const d=document.createElement('div');d.className=cls;d.style.left=q[0].toFixed(1)+'px';d.style.top=q[1].toFixed(1)+'px';d.innerHTML=html;map.appendChild(d);};
+  const dname=(x,y,z,label)=>{const q=P(x,y,z);const d=document.createElement('div');d.className='dname';d.style.left=q[0].toFixed(1)+'px';d.style.top=q[1].toFixed(1)+'px';d.textContent=label;map.appendChild(d);};
+
+  pill(3.35,3.35,2.3,'+$212','pill lemon');
+  pill(3.35,8.85,2.3,'+$96','pill lemon');
+  pill(8.75,10.45,1.8,'+$340','pill lemon');
+  pill(7.6,9.3,1.5,'Fizz Co. $1.20','pill coral');
+  pill(9.0,1.6,4.5,'🔒 Downtown · Rep 4','pill lock');
+  pill(5.5,5.5,3.6,'🔒 Summer Fest · Rep 4','pill lock');
+  dname(0.5,3.6,1,'SUBURBS');
+  dname(1.6,10.6,1,'PARK');
+  dname(10.0,7.6,0.5,'BEACH');
+})();
+</script>
+</body>
+</html>

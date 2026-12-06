@@ -49,3 +49,13 @@ A calm, endless untangle puzzle for phones (iOS and Android, played in the brows
 **Play:** `/knotlight/` on the GitHub Pages site. Add it to your home screen for full-screen play.
 
 Plain HTML/JS, no build step: open `Knotlight/` with any static server. The idea and screen mockup are in `research/stress-relief/05-next-three-ideas.md` and `research/stress-relief/mockups/`.
+
+---
+
+# Lemon Lane
+
+A cosy lemonade-stand tycoon for the browser, inspired by Lemonade Tycoon (2002). Plan each morning (forecast, newspaper, supplies, recipe, price), watch customers react in speech bubbles, then read the evening report on why people bought or walked away. Five customer types, five locations on an isometric town map, flavours with weekly trends, upgrades, a rival stand, summer contracts and a 30-day season (about an hour) that ends in a medal, then endless mode.
+
+**Play:** `/lemonlane/` on the GitHub Pages site.
+
+Plain HTML/JS ES modules, no build step: serve `LemonLane/` with any static server. Balance and robustness simulations: `node sim/run.mjs 200 30` and `node sim/fuzz.mjs` (from `LemonLane/`). Research, concept, design mockups and simulation results are in `research/lemonade/`.

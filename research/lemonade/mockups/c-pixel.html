@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lemon Lane - Option C Golden-Hour Pixel</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1E1633}
+  body{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0;
+    font-family:"Courier New",ui-monospace,monospace;font-weight:bold;text-transform:uppercase;letter-spacing:1px;
+  }
+  .frame{
+    position:relative;width:1280px;height:800px;background:#2A1F45;overflow:hidden;
+    box-shadow:0 0 0 4px #3D2C5E,0 0 0 8px #FFC93C,0 0 0 12px #1E1633;
+  }
+
+  /* HUD */
+  .hud{
+    position:absolute;left:0;top:0;width:1280px;height:64px;display:flex;align-items:center;gap:28px;padding:0 24px;
+    background:#3D2C5E;border-bottom:4px solid #FFC93C;box-shadow:inset 0 -4px 0 #1E1633;
+  }
+  .logo{font-size:26px;color:#FFC93C;text-shadow:3px 3px 0 #1E1633}
+  .chip{
+    background:#1E1633;color:#FFE45C;padding:6px 14px;font-size:18px;border:3px solid #FFC93C;
+    box-shadow:inset 0 -3px 0 #2A1F45;line-height:1.2
+  }
+  .money{color:#FFE45C}
+  .pop{display:flex;align-items:center;gap:10px;color:#FFE45C;font-size:14px}
+  .segs{display:flex;gap:4px}
+  .seg{width:14px;height:20px;background:#FFC93C;box-shadow:inset 0 -4px 0 #FF8C42}
+  .seg.off{background:#1E1633;box-shadow:inset 0 0 0 2px #2A1F45}
+  .spacer{flex:1}
+  .weather{font-size:18px;color:#FFE45C;text-shadow:2px 2px 0 #1E1633}
+
+  /* Scene */
+  .scene{position:absolute;left:0;top:64px;width:1280px;height:480px;overflow:hidden}
+  .scene svg{display:block}
+  .em{
+    position:absolute;top:296px;width:64px;height:40px;line-height:40px;text-align:center;font-size:22px;
+    font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;text-transform:none;
+  }
+  .sign-text{
+    position:absolute;left:624px;top:144px;width:88px;height:56px;line-height:56px;
+    font-size:12px;color:#FFF6C8;white-space:nowrap;text-shadow:1px 1px 0 #1E1633;
+  }
+
+  /* Bottom panels */
+  .bottom{
+    position:absolute;left:0;top:544px;width:1280px;height:256px;display:flex;gap:16px;padding:16px;background:#2A1F45;
+  }
+  .panel{
+    background:#3D2C5E;border:4px solid #FFC93C;
+    box-shadow:inset 0 0 0 4px #2A1F45,inset 0 -6px 0 #1E1633,0 0 0 4px #1E1633;
+    padding:14px 16px;color:#FFE45C;display:flex;flex-direction:column;
+  }
+  .panel.recipe{width:360px}
+  .panel.news{width:456px}
+  .panel.supply{width:400px}
+  h3{margin:0 0 12px;font-size:16px;color:#FFC93C;text-shadow:2px 2px 0 #1E1633;letter-spacing:2px}
+
+  .row{display:flex;align-items:center;gap:8px;height:30px;font-size:14px}
+  .row .name{width:80px}
+  .blocks{display:flex;gap:3px}
+  .blk{width:14px;height:18px;background:#FFE45C;box-shadow:inset 0 -4px 0 #FFC93C}
+  .blk.off{background:#1E1633;box-shadow:inset 0 0 0 2px #2A1F45}
+  .row .num{width:20px;text-align:right;color:#FFC93C}
+  .price{margin-top:auto;display:flex;align-items:center;gap:10px;border-top:4px solid #2A1F45;padding-top:12px;font-size:14px}
+  .price .val{color:#FFC93C;font-size:18px;margin-right:auto}
+  .btn{
+    width:34px;height:34px;background:#1E1633;color:#FFC93C;border:4px solid #FFC93C;
+    display:flex;align-items:center;justify-content:center;font:inherit;font-size:18px;line-height:1;
+    box-shadow:inset 0 -4px 0 #2A1F45;padding:0;cursor:pointer;
+  }
+
+  .news-body{font-size:20px;line-height:1.5;color:#FFE45C;margin-top:8px}
+  .cursor{
+    display:inline-block;width:12px;height:20px;background:#FFC93C;vertical-align:middle;margin-left:6px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .ticker{margin-top:auto;font-size:12px;color:#F56C8E;padding-top:10px;border-top:4px solid #2A1F45}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-bottom:14px}
+  .cell{display:flex;align-items:center;gap:10px;font-size:15px}
+  .ic{width:22px;height:22px;box-shadow:inset 0 -4px 0 rgba(30,22,51,.35),0 0 0 2px #1E1633}
+  .cell b{color:#FFC93C;margin-left:auto;font-size:16px}
+  .open{
+    display:block;width:100%;height:58px;margin-top:auto;background:#4CBB6B;color:#1E1633;
+    border:4px solid #1E1633;box-shadow:inset 0 4px 0 #8BE09C,inset 0 -8px 0 #2E8048;
+    font:inherit;font-size:22px;font-weight:bold;letter-spacing:2px;cursor:pointer;padding:0;
+  }
+
+  .caption{margin:28px 0 0;font-size:14px;color:#FFC93C;letter-spacing:0;text-transform:none;font-weight:normal}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="logo">LEMON LANE</div>
+    <div class="chip">DAY 3</div>
+    <div class="chip money">$ 64.20</div>
+    <div class="pop">
+      <span>POP</span>
+      <div class="segs">
+        <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg off"></span><span class="seg off"></span><span class="seg off"></span><span class="seg off"></span>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="weather">&#x1F324; 27&deg;</div>
+  </header>
+
+  <!-- Scene: viewBox 160x60 at 8px per pixel unit -->
+  <div class="scene">
+    <svg viewBox="0 0 160 60" width="1280" height="480" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="pl" width="16" height="12" patternUnits="userSpaceOnUse">
+          <rect width="16" height="12" fill="#5A3F78"/>
+          <rect width="16" height="1" fill="#3D2C5E"/>
+          <rect y="6" width="16" height="1" fill="#3D2C5E"/>
+          <rect x="5" y="1" width="1" height="5" fill="#3D2C5E"/>
+          <rect x="13" y="7" width="1" height="5" fill="#3D2C5E"/>
+        </pattern>
+        <pattern id="slat" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#FFE45C"/>
+          <rect width="1" height="4" fill="#FFC93C"/>
+        </pattern>
+        <pattern id="dash" width="16" height="6" patternUnits="userSpaceOnUse">
+          <rect width="16" height="6" fill="#3D2C5E"/>
+          <rect x="4" y="2" width="6" height="1" fill="#5A3F78"/>
+        </pattern>
+      </defs>
+
+      <!-- Sky bands: orange -> pink -> plum -->
+      <rect x="0" y="0" width="160" height="8" fill="#FF8C42"/>
+      <rect x="0" y="8" width="160" height="8" fill="#F56C8E"/>
+      <rect x="0" y="16" width="160" height="8" fill="#8E4A7A"/>
+      <rect x="0" y="24" width="160" height="8" fill="#3D2C5E"/>
+
+      <!-- Birds -->
+      <rect x="30" y="7" width="1" height="1" fill="#3D2C5E"/>
+      <rect x="31" y="8" width="1" height="1" fill="#3D2C5E"/>
+      <rect x="32" y="7" width="1" height="1" fill="#3D2C5E"/>
+      <rect x="60" y="4" width="1" height="1" fill="#3D2C5E"/>
+      <rect x="61" y="5" width="1" height="1" fill="#3D2C5E"/>
+      <rect x="62" y="4" width="1" height="1" fill="#3D2C5E"/>
+
+      <!-- Sun halo -->
+      <rect x="114" y="20" width="22" height="12" fill="#FFC93C" opacity="0.22"/>
+      <rect x="117" y="18" width="16" height="16" fill="#FFC93C" opacity="0.22"/>
+
+      <!-- Sun (rising on the horizon) -->
+      <rect x="123" y="20" width="4" height="1" fill="#FFC93C"/>
+      <rect x="121" y="21" width="8" height="1" fill="#FFC93C"/>
+      <rect x="120" y="22" width="10" height="1" fill="#FFC93C"/>
+      <rect x="119" y="23" width="12" height="1" fill="#FFC93C"/>
+      <rect x="118" y="24" width="14" height="5" fill="#FFC93C"/>
+      <rect x="119" y="29" width="12" height="1" fill="#FFC93C"/>
+      <rect x="120" y="30" width="10" height="1" fill="#FFC93C"/>
+      <rect x="121" y="31" width="8" height="1" fill="#FFC93C"/>
+      <rect x="121" y="22" width="6" height="1" fill="#FFE45C"/>
+      <rect x="120" y="23" width="10" height="1" fill="#FFE45C"/>
+      <rect x="120" y="24" width="10" height="5" fill="#FFE45C"/>
+      <rect x="121" y="29" width="8" height="1" fill="#FFE45C"/>
+
+      <!-- City skyline silhouette -->
+      <g fill="#1E1633">
+        <rect x="0" y="21" width="8" height="11"/>
+        <rect x="8" y="16" width="6" height="16"/>
+        <rect x="14" y="23" width="10" height="9"/>
+        <rect x="24" y="13" width="7" height="19"/>
+        <rect x="31" y="21" width="9" height="11"/>
+        <rect x="40" y="18" width="6" height="14"/>
+        <rect x="46" y="24" width="8" height="8"/>
+        <rect x="54" y="19" width="7" height="13"/>
+        <rect x="61" y="23" width="9" height="9"/>
+        <rect x="70" y="16" width="6" height="16"/>
+        <rect x="76" y="22" width="10" height="10"/>
+        <rect x="86" y="20" width="7" height="12"/>
+        <rect x="93" y="14" width="8" height="18"/>
+        <rect x="101" y="22" width="9" height="10"/>
+        <rect x="110" y="18" width="6" height="14"/>
+        <rect x="132" y="18" width="8" height="14"/>
+        <rect x="140" y="22" width="7" height="10"/>
+        <rect x="147" y="15" width="9" height="17"/>
+        <rect x="156" y="21" width="4" height="11"/>
+      </g>
+      <!-- Lit windows -->
+      <g fill="#FFC93C">
+        <rect x="3" y="25" width="1" height="1"/>
+        <rect x="10" y="19" width="1" height="1"/>
+        <rect x="16" y="27" width="1" height="1"/>
+        <rect x="26" y="16" width="1" height="1"/>
+        <rect x="26" y="20" width="1" height="1"/>
+        <rect x="27" y="24" width="1" height="1"/>
+        <rect x="42" y="21" width="1" height="1"/>
+        <rect x="42" y="26" width="1" height="1"/>
+        <rect x="56" y="22" width="1" height="1"/>
+        <rect x="56" y="26" width="1" height="1"/>
+        <rect x="63" y="26" width="1" height="1"/>
+        <rect x="78" y="25" width="1" height="1"/>
+        <rect x="95" y="18" width="1" height="1"/>
+        <rect x="95" y="23" width="1" height="1"/>
+        <rect x="96" y="27" width="1" height="1"/>
+        <rect x="111" y="21" width="1" height="1"/>
+        <rect x="134" y="22" width="1" height="1"/>
+        <rect x="134" y="27" width="1" height="1"/>
+        <rect x="142" y="25" width="1" height="1"/>
+        <rect x="149" y="19" width="1" height="1"/>
+        <rect x="149" y="25" width="1" height="1"/>
+        <rect x="158" y="24" width="1" height="1"/>
+      </g>
+
+      <!-- Street -->
+      <rect x="0" y="32" width="160" height="6" fill="url(#dash)"/>
+      <rect x="0" y="37" width="160" height="1" fill="#F56C8E"/>
+
+      <!-- Boardwalk -->
+      <rect x="0" y="38" width="160" height="22" fill="url(#pl)"/>
+
+      <!-- Lemonade stand: shadow, posts, back wall -->
+      <rect x="56" y="56" width="52" height="2" fill="#1E1633" opacity="0.35"/>
+      <rect x="58" y="30" width="2" height="26" fill="#8A4B2A"/>
+      <rect x="100" y="30" width="2" height="26" fill="#8A4B2A"/>
+      <rect x="58" y="30" width="1" height="26" fill="#B8673A"/>
+      <rect x="62" y="35" width="36" height="13" fill="url(#slat)"/>
+
+      <!-- Sign board above awning -->
+      <rect x="70" y="17" width="20" height="9" fill="#FFC93C"/>
+      <rect x="71" y="18" width="18" height="7" fill="#8A4B2A"/>
+      <rect x="74" y="20" width="3" height="3" fill="#FFE45C"/>
+      <rect x="75" y="19" width="1" height="1" fill="#4CBB6B"/>
+      <rect x="74" y="22" width="3" height="1" fill="#FFC93C"/>
+
+      <!-- Awning: trim, striped canopy, scalloped edge -->
+      <rect x="56" y="26" width="48" height="2" fill="#FFC93C"/>
+      <rect x="58" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="62" y="28" width="4" height="5" fill="#FFE45C"/>
+      <rect x="66" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="70" y="28" width="4" height="5" fill="#FFE45C"/>
+      <rect x="74" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="78" y="28" width="4" height="5" fill="#FFE45C"/>
+      <rect x="82" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="86" y="28" width="4" height="5" fill="#FFE45C"/>
+      <rect x="90" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="94" y="28" width="4" height="5" fill="#FFE45C"/>
+      <rect x="98" y="28" width="4" height="5" fill="#FFFFFF"/>
+      <rect x="58" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="66" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="74" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="82" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="90" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="98" y="33" width="3" height="1" fill="#FFFFFF"/>
+      <rect x="62" y="33" width="3" height="1" fill="#FFE45C"/>
+      <rect x="70" y="33" width="3" height="1" fill="#FFE45C"/>
+      <rect x="78" y="33" width="3" height="1" fill="#FFE45C"/>
+      <rect x="86" y="33" width="3" height="1" fill="#FFE45C"/>
+      <rect x="94" y="33" width="3" height="1" fill="#FFE45C"/>
+
+      <!-- Wooden counter -->
+      <rect x="56" y="47" width="52" height="2" fill="#B8673A"/>
+      <rect x="56" y="47" width="52" height="1" fill="#FFC93C"/>
+      <rect x="56" y="49" width="52" height="7" fill="#8A4B2A"/>
+      <rect x="56" y="52" width="52" height="1" fill="#5E3320"/>
+      <rect x="61" y="49" width="1" height="7" fill="#5E3320"/>
+      <rect x="69" y="49" width="1" height="7" fill="#5E3320"/>
+      <rect x="77" y="49" width="1" height="7" fill="#5E3320"/>
+      <rect x="85" y="49" width="1" height="7" fill="#5E3320"/>
+      <rect x="93" y="49" width="1" height="7" fill="#5E3320"/>
+
+      <!-- Pitcher and cups -->
+      <rect x="65" y="42" width="5" height="5" fill="#FFE45C"/>
+      <rect x="66" y="41" width="3" height="1" fill="#FFC93C"/>
+      <rect x="70" y="43" width="1" height="3" fill="#FFE45C"/>
+      <rect x="76" y="43" width="3" height="4" fill="#FFFFFF"/>
+      <rect x="76" y="44" width="3" height="2" fill="#FFE45C"/>
+      <rect x="78" y="40" width="1" height="3" fill="#F56C8E"/>
+      <rect x="84" y="43" width="3" height="4" fill="#FFFFFF"/>
+      <rect x="84" y="44" width="3" height="2" fill="#FFE45C"/>
+      <rect x="86" y="40" width="1" height="3" fill="#4CBB6B"/>
+
+      <!-- Street lamp -->
+      <rect x="149" y="57" width="3" height="1" fill="#1E1633"/>
+      <rect x="144" y="22" width="13" height="7" fill="#FFE45C" opacity="0.1"/>
+      <rect x="146" y="24" width="9" height="3" fill="#FFE45C" opacity="0.2"/>
+      <rect x="150" y="22" width="1" height="36" fill="#1E1633"/>
+      <rect x="148" y="21" width="5" height="2" fill="#1E1633"/>
+      <rect x="148" y="23" width="5" height="1" fill="#FFE45C"/>
+
+      <!-- Palm tree -->
+      <rect x="2" y="24" width="2" height="34" fill="#5E3320"/>
+      <rect x="2" y="24" width="1" height="34" fill="#8A4B2A"/>
+      <rect x="2" y="28" width="2" height="1" fill="#3D2C5E"/>
+      <rect x="2" y="33" width="2" height="1" fill="#3D2C5E"/>
+      <rect x="2" y="38" width="2" height="1" fill="#3D2C5E"/>
+      <rect x="2" y="43" width="2" height="1" fill="#3D2C5E"/>
+      <rect x="2" y="48" width="2" height="1" fill="#3D2C5E"/>
+      <rect x="3" y="19" width="2" height="2" fill="#4CBB6B"/>
+      <rect x="0" y="22" width="4" height="1" fill="#4CBB6B"/>
+      <rect x="1" y="21" width="2" height="1" fill="#4CBB6B"/>
+      <rect x="4" y="22" width="4" height="1" fill="#4CBB6B"/>
+      <rect x="5" y="21" width="2" height="1" fill="#4CBB6B"/>
+      <rect x="0" y="23" width="1" height="1" fill="#4CBB6B"/>
+      <rect x="7" y="23" width="1" height="1" fill="#4CBB6B"/>
+      <rect x="2" y="23" width="4" height="1" fill="#2E8048"/>
+      <rect x="1" y="24" width="1" height="1" fill="#2E8048"/>
+      <rect x="6" y="24" width="1" height="1" fill="#2E8048"/>
+      <rect x="3" y="24" width="2" height="1" fill="#5E3320"/>
+
+      <!-- Pedestrians (10 units tall, feet on y=58) -->
+      <!-- A -->
+      <rect x="11" y="48" width="2" height="2" fill="#FFC9A0"/>
+      <rect x="11" y="48" width="2" height="1" fill="#1E1633"/>
+      <rect x="10" y="50" width="4" height="4" fill="#F56C8E"/>
+      <rect x="9" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="14" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="10" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="13" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="9" y="58" width="6" height="1" fill="#1E1633" opacity="0.35"/>
+      <!-- B -->
+      <rect x="27" y="48" width="2" height="2" fill="#FFC9A0"/>
+      <rect x="27" y="48" width="2" height="1" fill="#6B3A1E"/>
+      <rect x="26" y="50" width="4" height="4" fill="#FFC93C"/>
+      <rect x="25" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="30" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="26" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="29" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="25" y="58" width="6" height="1" fill="#1E1633" opacity="0.35"/>
+      <!-- C -->
+      <rect x="41" y="48" width="2" height="2" fill="#FFC9A0"/>
+      <rect x="41" y="48" width="2" height="1" fill="#1E1633"/>
+      <rect x="40" y="50" width="4" height="4" fill="#4CBB6B"/>
+      <rect x="39" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="44" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="40" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="43" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="39" y="58" width="6" height="1" fill="#1E1633" opacity="0.35"/>
+      <!-- D -->
+      <rect x="113" y="48" width="2" height="2" fill="#FFC9A0"/>
+      <rect x="113" y="48" width="2" height="1" fill="#FF8C42"/>
+      <rect x="112" y="50" width="4" height="4" fill="#FFFFFF"/>
+      <rect x="111" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="116" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="112" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="115" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="111" y="58" width="6" height="1" fill="#1E1633" opacity="0.35"/>
+      <!-- E -->
+      <rect x="129" y="48" width="2" height="2" fill="#FFC9A0"/>
+      <rect x="129" y="48" width="2" height="1" fill="#1E1633"/>
+      <rect x="128" y="50" width="4" height="4" fill="#FF8C42"/>
+      <rect x="127" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="132" y="50" width="1" height="3" fill="#FFC9A0"/>
+      <rect x="128" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="131" y="54" width="1" height="4" fill="#1E1633"/>
+      <rect x="127" y="58" width="6" height="1" fill="#1E1633" opacity="0.35"/>
+
+      <!-- Speech bubbles (outline plum, fill white) -->
+      <rect x="7" y="36" width="10" height="7" fill="#1E1633"/>
+      <rect x="8" y="37" width="8" height="5" fill="#FFFFFF"/>
+      <rect x="11" y="42" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="11" y="43" width="2" height="1" fill="#1E1633"/>
+
+      <rect x="23" y="36" width="10" height="7" fill="#1E1633"/>
+      <rect x="24" y="37" width="8" height="5" fill="#FFFFFF"/>
+      <rect x="27" y="42" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="27" y="43" width="2" height="1" fill="#1E1633"/>
+
+      <rect x="37" y="36" width="10" height="7" fill="#1E1633"/>
+      <rect x="38" y="37" width="8" height="5" fill="#FFFFFF"/>
+      <rect x="41" y="42" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="41" y="43" width="2" height="1" fill="#1E1633"/>
+
+      <rect x="109" y="36" width="10" height="7" fill="#1E1633"/>
+      <rect x="110" y="37" width="8" height="5" fill="#FFFFFF"/>
+      <rect x="113" y="42" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="113" y="43" width="2" height="1" fill="#1E1633"/>
+
+      <rect x="125" y="36" width="10" height="7" fill="#1E1633"/>
+      <rect x="126" y="37" width="8" height="5" fill="#FFFFFF"/>
+      <rect x="129" y="42" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="129" y="43" width="2" height="1" fill="#1E1633"/>
+    </svg>
+
+    <!-- Sign text (lemon sign) -->
+    <div class="sign-text">LEMONADE</div>
+
+    <!-- Emoji inside speech bubbles -->
+    <span class="em" style="left:64px">&#x1F60B;</span>
+    <span class="em" style="left:192px">&#x1F4B8;</span>
+    <span class="em" style="left:304px">&#x1F976;</span>
+    <span class="em" style="left:880px">&#x23F3;</span>
+    <span class="em" style="left:1008px">&#x1F964;</span>
+  </div>
+
+  <!-- Bottom panels -->
+  <section class="bottom">
+
+    <div class="panel recipe">
+      <h3>RECIPE</h3>
+      <div class="row">
+        <span class="name">LEMONS</span>
+        <span class="blocks">
+          <span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk off"></span><span class="blk off"></span>
+        </span>
+        <span class="num">5</span>
+      </div>
+      <div class="row">
+        <span class="name">SUGAR</span>
+        <span class="blocks">
+          <span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk off"></span><span class="blk off"></span><span class="blk off"></span><span class="blk off"></span>
+        </span>
+        <span class="num">3</span>
+      </div>
+      <div class="row">
+        <span class="name">ICE</span>
+        <span class="blocks">
+          <span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk off"></span><span class="blk off"></span><span class="blk off"></span>
+        </span>
+        <span class="num">4</span>
+      </div>
+      <div class="price">
+        <span>PRICE</span>
+        <span class="val">$1.25</span>
+        <button class="btn" type="button">-</button>
+        <button class="btn" type="button">+</button>
+      </div>
+    </div>
+
+    <div class="panel news">
+      <h3>NEWS</h3>
+      <div class="news-body">
+        LOCAL MARATHON SUNDAY! JOGGERS THIRSTY.<span class="cursor"></span>
+      </div>
+      <div class="ticker">&#9733; RAIN ON SATURDAY - HEAT ON SUNDAY &#9733; ICE DEMAND UP</div>
+    </div>
+
+    <div class="panel supply">
+      <h3>SUPPLY</h3>
+      <div class="grid">
+        <div class="cell"><span class="ic" style="background:#FFE45C"></span>LEMONS <b>12</b></div>
+        <div class="cell"><span class="ic" style="background:#FFFFFF"></span>SUGAR <b>8</b></div>
+        <div class="cell"><span class="ic" style="background:#F56C8E"></span>ICE <b>20</b></div>
+        <div class="cell"><span class="ic" style="background:#FF8C42"></span>CUPS <b>15</b></div>
+      </div>
+      <button class="open" type="button">&#9658; OPEN</button>
+    </div>
+
+  </section>
+</div>
+
+<p class="caption">Option C &mdash; Golden-Hour Pixel: retro homage to the 2002 original, modern readable UI.</p>
+</body>
+</html>

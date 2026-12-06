@@ -110,6 +110,31 @@
         "--strictPort"
       ],
       "port": 5181
+    },
+    {
+      "name": "lemonade-mockups",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Flowtown-v3/node_modules/vite/bin/vite.js",
+        "research/lemonade",
+        "--port",
+        "5182",
+        "--strictPort"
+      ],
+      "port": 5182
+    },
+    {
+      "name": "lemonlane-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Flowtown-v3/node_modules/vite/bin/vite.js",
+        "LemonLane",
+        "--port",
+        "5183",
+        "--strictPort",
+        "--host"
+      ],
+      "port": 5183
     }
   ]
 }

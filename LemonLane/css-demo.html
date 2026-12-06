@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemon Lane - CSS component demo</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* demo page only: scrollable sheet of components */
+    body {
+      display: block;
+      height: auto;
+      overflow: auto;
+      padding: 24px;
+    }
+    .demo-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 28px;
+      font-weight: 900;
+      text-shadow: 0 3px 0 var(--butter);
+    }
+    .demo-head span.muted {
+      font-size: 14px;
+      text-shadow: none;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .demo-wide {
+      grid-column: 1 / -1;
+    }
+    .demo-note {
+      font-size: 12px;
+      opacity: .7;
+      font-weight: 700;
+    }
+    /* keep the static toast visible for review */
+    .toast-static {
+      position: static;
+      animation: none;
+      align-self: flex-start;
+    }
+    /* static modal previews (real modals are fixed-position) */
+    .modal-static {
+      animation: none;
+      max-height: none;
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px 18px;
+    }
+    .demo-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .demo-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .funnel {
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+    .ticker {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-head">
+  <svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+    <ellipse cx="22" cy="21" rx="19" ry="14" fill="#FFD43B" stroke="#5B4636" stroke-width="3"/>
+    <ellipse cx="3.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+    <ellipse cx="40.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+    <ellipse cx="14" cy="14" rx="5" ry="2.6" fill="#FFF3B8" transform="rotate(-22 14 14)"/>
+    <path d="M24 9 Q30 1 38 4 Q32 12 24 9 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>
+  Lemon Lane component demo <span class="muted">css/style.css</span>
+</div>
+
+<div class="demo-grid">
+
+  <!-- ===== Cards, text, layout helpers ===== -->
+  <section class="card">
+    <h3 class="card-title">Card title</h3>
+    <p class="muted">Muted soft text sits here. Cards use cream paper with dot texture.</p>
+    <p class="small">Small helper text (.small)</p>
+    <div class="divider"></div>
+    <div class="row">
+      <span class="chip">Row</span><span class="chip">gap 8</span><span class="chip">align center</span>
+    </div>
+    <div class="row between">
+      <span class="chip">Left</span><span class="chip">Right (.row.between)</span>
+    </div>
+    <div class="grid2">
+      <button class="btn">Grid A</button>
+      <button class="btn">Grid B</button>
+    </div>
+    <div class="sec-l">Section label (.sec-l)</div>
+  </section>
+
+  <!-- ===== Buttons ===== -->
+  <section class="card">
+    <h3 class="card-title">Buttons</h3>
+    <div class="demo-row-wrap">
+      <button class="btn">.btn</button>
+      <button class="btn btn-primary">.btn-primary</button>
+      <button class="btn btn-gold">.btn-gold</button>
+      <button class="btn btn-danger">.btn-danger</button>
+    </div>
+    <div class="demo-row-wrap">
+      <button class="btn btn-small">.btn-small</button>
+      <button class="btn btn-small btn-primary">Small primary</button>
+      <button class="btn btn-small btn-gold">Small gold</button>
+      <button class="btn" disabled>Disabled</button>
+    </div>
+    <button class="btn btn-primary btn-big">Open Stand ▶ (.btn-big)</button>
+    <p class="demo-note">Hover, press and Tab to see states. Disabled buttons are grey.</p>
+  </section>
+
+  <!-- ===== Chips ===== -->
+  <section class="card">
+    <h3 class="card-title">Chips</h3>
+    <div class="demo-row-wrap">
+      <span class="chip">Day 7 · Saturday</span>
+      <span class="chip chip-cash">$248.50</span>
+      <span class="chip chip-sky">☀ 31°C Sunny</span>
+    </div>
+    <div class="demo-row-wrap">
+      <button class="chip chip-btn">.chip-btn</button>
+      <button class="chip chip-btn chip-cash">.chip-btn .chip-cash</button>
+      <button class="chip chip-btn" title="Menu">☰</button>
+    </div>
+  </section>
+
+  <!-- ===== Tabs ===== -->
+  <section class="card">
+    <h3 class="card-title">Tabs</h3>
+    <div class="card" style="padding:0;gap:0;border-radius:18px;box-shadow:var(--shadow-md);border-width:2.5px;overflow:hidden">
+      <nav class="tabs" style="border-bottom:0">
+        <button class="tab active">Plan</button>
+        <button class="tab">Supplies</button>
+        <button class="tab">Upgrades</button>
+        <button class="tab">Goals</button>
+      </nav>
+    </div>
+    <p class="demo-note">.tab.active is lemon. Hover a non-active tab to see the hover state.</p>
+  </section>
+
+  <!-- ===== Sliders ===== -->
+  <section class="card">
+    <h3 class="card-title">Sliders</h3>
+    <div class="slider-row" style="--c:#FFD43B">
+      <label for="d-lemons">Lemons</label>
+      <input type="range" id="d-lemons" min="0" max="10" value="5" style="--p:50%">
+      <span class="val">5</span>
+    </div>
+    <div class="slider-row" style="--c:#FFB59A">
+      <label for="d-sugar">Sugar</label>
+      <input type="range" id="d-sugar" min="0" max="10" value="8" style="--p:80%">
+      <span class="val">8</span>
+    </div>
+    <div class="slider-row" style="--c:#BFE6FF">
+      <label for="d-ice">Ice</label>
+      <input type="range" id="d-ice" min="0" max="10" value="2" style="--p:20%">
+      <span class="val">2</span>
+    </div>
+    <p class="demo-note">Fill width comes from --p on the input (set by JS). Colour from --c on the row.</p>
+  </section>
+
+  <!-- ===== Stepper & segmented ===== -->
+  <section class="card">
+    <h3 class="card-title">Stepper and segmented toggle</h3>
+    <div class="stepper">
+      <button aria-label="Decrease price">−</button>
+      <span class="val">$1.50</span>
+      <button aria-label="Increase price">+</button>
+    </div>
+    <div class="stepper">
+      <button disabled aria-label="Decrease price">−</button>
+      <span class="val">$0.10</span>
+      <button aria-label="Increase price">+</button>
+    </div>
+    <div class="seg">
+      <button>Cheap</button>
+      <button class="on">Fair</button>
+      <button>Premium</button>
+    </div>
+  </section>
+
+  <!-- ===== Stock grid ===== -->
+  <section class="card">
+    <h3 class="card-title">Stock grid</h3>
+    <div class="stock-grid">
+      <div class="stock-cell"><span class="ico">🍋</span><div><div class="qty">42</div><div class="lbl">Lemons</div></div></div>
+      <div class="stock-cell"><span class="ico">🧂</span><div><div class="qty">18</div><div class="lbl">Sugar</div></div></div>
+      <div class="stock-cell"><span class="ico">🧊</span><div><div class="qty">60</div><div class="lbl">Ice</div></div></div>
+      <div class="stock-cell low"><span class="ico">🥤</span><div><div class="qty">3</div><div class="lbl">Cups (low)</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Shop items ===== -->
+  <section class="card">
+    <h3 class="card-title">Shop items</h3>
+    <div class="shop-item">
+      <span class="ico">🧺</span>
+      <div><div class="title">Bigger pitcher</div><div class="desc">Sells 20% more per day</div></div>
+      <button class="btn btn-small btn-primary">$40</button>
+    </div>
+    <div class="shop-item owned">
+      <span class="ico">🪧</span>
+      <div><div class="title">Painted sign</div><div class="desc">Owned. Draws more walkers.</div></div>
+      <button class="btn btn-small" disabled>Owned</button>
+    </div>
+    <div class="shop-item locked">
+      <span class="ico">🍹</span>
+      <div><div class="title">Fancy cups</div><div class="desc">Unlocks at reputation 4</div></div>
+      <button class="btn btn-small" disabled>Locked</button>
+    </div>
+  </section>
+
+  <!-- ===== Supply packs ===== -->
+  <section class="card">
+    <h3 class="card-title">Supply packs</h3>
+    <div class="pack-row">
+      <div class="pack-name">🍋 Lemons <span class="muted small">$0.40 each</span></div>
+      <button class="btn btn-small">×10</button>
+      <button class="btn btn-small btn-gold">×25</button>
+      <button class="btn btn-small btn-primary">×50</button>
+    </div>
+    <div class="pack-row">
+      <div class="pack-name">🧂 Sugar <span class="muted small">$0.25 each</span></div>
+      <button class="btn btn-small">×10</button>
+      <button class="btn btn-small btn-gold">×25</button>
+      <button class="btn btn-small" disabled>×50</button>
+    </div>
+  </section>
+
+  <!-- ===== Newspaper ===== -->
+  <section class="card">
+    <h3 class="card-title">Newspaper</h3>
+    <div class="newspaper">
+      <div class="np-title">The Daily Squeeze</div>
+      <div class="np-headline">Heatwave rolls in; parks packed all weekend</div>
+      <p class="np-body">Shoppers flocked to the shade and the lemonade stands along Lemon Lane. Local vendors report a sweet, sticky season.</p>
+    </div>
+  </section>
+
+  <!-- ===== Forecast ===== -->
+  <section class="card">
+    <h3 class="card-title">Forecast</h3>
+    <div class="forecast">
+      <span class="fc-ico">☀️</span>
+      <div><span class="fc-temp">31°C</span><span class="fc-sky">Sunny</span></div>
+    </div>
+    <div class="forecast" style="background:var(--butter)">
+      <span class="fc-ico">⛈️</span>
+      <div><span class="fc-temp">18°C</span><span class="fc-sky">Storms</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Stats & bars ===== -->
+  <section class="card">
+    <h3 class="card-title">Stats</h3>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat-val">$248</span><span class="stat-lbl">Cash</span></div>
+      <div class="stat"><span class="stat-val">4.2</span><span class="stat-lbl">Rating</span></div>
+      <div class="stat"><span class="stat-val">39</span><span class="stat-lbl">Loyal</span></div>
+    </div>
+    <h3 class="card-title" style="margin-top:4px">Bar chart</h3>
+    <div class="bar-chart">
+      <div class="bar" style="height:40%"><span class="bar-lbl">Mon</span></div>
+      <div class="bar" style="height:65%"><span class="bar-lbl">Tue</span></div>
+      <div class="bar" style="height:30%"><span class="bar-lbl">Wed</span></div>
+      <div class="bar" style="height:85%"><span class="bar-lbl">Thu</span></div>
+      <div class="bar" style="height:55%"><span class="bar-lbl">Fri</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Tip & contracts ===== -->
+  <section class="card">
+    <h3 class="card-title">Tip and contracts</h3>
+    <div class="tip">Sugar sells best when it's hot. Stock up before the heatwave.</div>
+    <div class="contract">
+      <div class="row between"><span class="contract-title">Serve 50 cups</span><span class="chip chip-cash" style="height:30px;font-size:14px">+$12</span></div>
+      <div class="progress"><div class="fill" style="width:60%"></div></div>
+    </div>
+    <div class="contract done">
+      <div class="row between"><span class="contract-title">Sell out by noon</span><span class="chip chip-cash" style="height:30px;font-size:14px">+$20</span></div>
+      <div class="progress"><div class="fill" style="width:100%"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Pills & stars ===== -->
+  <section class="card">
+    <h3 class="card-title">Pills, stars and medal</h3>
+    <div class="demo-row-wrap">
+      <span class="pill-good">▲ Demand up</span>
+      <span class="pill-bad">▼ Too icy</span>
+    </div>
+    <div class="stars" aria-label="4 of 5 stars">★★★★<span class="off">★</span></div>
+    <div class="medal">
+      <div class="medal-ico">🏆</div>
+      <div class="medal-title">Season champion!</div>
+      <div class="medal-sub">Earned 4 of 5 stars</div>
+    </div>
+  </section>
+
+  <!-- ===== Funnel ===== -->
+  <section class="card demo-wide">
+    <h3 class="card-title">Funnel and ticker (bottom bar components)</h3>
+    <div class="funnel">
+      <span class="funnel-step">Passed 140</span>
+      <span class="funnel-step">Stopped 61</span>
+      <span class="funnel-step good">Bought 48</span>
+      <span class="funnel-step bad">Loved 12</span>
+    </div>
+    <div class="ticker">
+      <span class="paper">📰</span>
+      <span class="head"><em>HEATWAVE ROLLS IN</em></span>
+      <span class="sub">parks packed all weekend!</span>
+    </div>
+  </section>
+
+  <!-- ===== Modals ===== -->
+  <section class="card">
+    <h3 class="card-title">Modal</h3>
+    <div class="modal modal-static">
+      <h2>Lemonade price</h2>
+      <div class="modal-body">Set your price for today. Customers notice big jumps.</div>
+      <div class="modal-actions">
+        <button class="btn">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">Modal wide (map)</h3>
+    <div class="modal modal-wide modal-static">
+      <h2>Choose a spot</h2>
+      <div class="modal-body">Pick a corner on Lemon Lane for your stand.</div>
+      <div class="modal-actions">
+        <button class="btn btn-danger">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Toast ===== -->
+  <section class="card">
+    <h3 class="card-title">Toast</h3>
+    <div class="demo-stack">
+      <div class="toast toast-static toast-good">Sold 12 cups!</div>
+      <div class="toast toast-static toast-bad">Ran out of lemons</div>
+      <div class="toast toast-static toast-info">Heatwave tomorrow</div>
+    </div>
+    <p class="demo-note">In the game, .toast auto-animates for 3s inside #toast-root. Static here.</p>
+  </section>
+
+</div>
+</body>
+</html>

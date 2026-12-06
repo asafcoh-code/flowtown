@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemon Lane — Option A: Sunny Storybook</title>
+<style>
+  :root{
+    --butter:#FFE58A; --lemon:#FFD43B; --mint:#9BE3C3; --peach:#FFB59A;
+    --sky:#BFE6FF; --cream:#FFF8E7; --ink:#5B4636;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; padding:24px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+    background:linear-gradient(160deg,#FFF3CC 0%,#D8F1FF 55%,#FFE1D2 100%);
+    font-family:"Nunito","Segoe UI Rounded","Trebuchet MS",sans-serif;
+    color:var(--ink);
+  }
+  .frame{
+    width:1280px; height:800px; position:relative; overflow:hidden;
+    border-radius:20px; background-color:var(--cream);
+    background-image:radial-gradient(rgba(91,70,54,.10) 1.2px,transparent 1.5px);
+    background-size:14px 14px;
+    box-shadow:0 0 0 3px var(--ink), 0 14px 0 rgba(91,70,54,.22), 0 26px 52px rgba(91,70,54,.28);
+    display:flex; flex-direction:column;
+  }
+  /* ---------- top bar ---------- */
+  .top{
+    height:64px; flex:0 0 64px; display:flex; align-items:center; gap:14px; padding:0 18px;
+    background:var(--cream); border-bottom:3px solid var(--ink); position:relative; z-index:2;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-weight:900; font-size:28px; letter-spacing:.2px; margin-right:6px}
+  .logo .name{text-shadow:0 3px 0 var(--butter)}
+  .chip{
+    display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 16px;
+    border:2.5px solid var(--ink); border-radius:999px; background:#fff;
+    font-weight:800; font-size:16px; white-space:nowrap; box-shadow:0 3px 0 var(--ink);
+  }
+  .grow{flex:1}
+  .cash{background:var(--mint); font-size:20px; font-weight:900}
+  .rep{display:flex; align-items:center; gap:4px; height:38px; padding:0 12px;
+       border:2.5px solid var(--ink); border-radius:999px; background:#fff; box-shadow:0 3px 0 var(--ink)}
+  .rep small{font-weight:800; font-size:13px; margin-right:4px}
+  .rep svg{width:22px; height:18px}
+  .rep svg.off{opacity:.28}
+  .weather{background:var(--sky)}
+
+  /* ---------- main ---------- */
+  .main{flex:1; display:flex; min-height:0; position:relative}
+  .scene{width:980px; height:664px; flex:0 0 980px; position:relative; overflow:hidden}
+  .scene > svg{display:block; width:980px; height:664px}
+  .scene::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.7) 1.2px,transparent 1.6px);
+    background-size:12px 12px; mix-blend-mode:soft-light;
+  }
+  .side{width:300px; flex:0 0 300px; padding:14px 14px 14px 0; display:flex}
+  .card{
+    flex:1; min-height:0; display:flex; flex-direction:column; gap:14px;
+    padding:16px 16px 18px; background-color:#FFFDF6;
+    background-image:radial-gradient(rgba(91,70,54,.08) 1.2px,transparent 1.5px);
+    background-size:14px 14px;
+    border:3px solid var(--ink); border-radius:22px; box-shadow:0 6px 0 var(--ink);
+  }
+  .card h2{margin:0; font-size:26px; font-weight:900; letter-spacing:.2px}
+  .sec-l{font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.2px; opacity:.7; margin-bottom:-6px}
+
+  .sl{display:flex; flex-direction:column; gap:7px}
+  .sl-h{display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:16px}
+  .sl-h b{min-width:34px; text-align:center; background:#fff; border:2px solid var(--ink); border-radius:999px; padding:1px 8px; font-size:14px}
+  .track{position:relative; height:18px; border:2.5px solid var(--ink); border-radius:999px; background:#fff; margin:0 8px}
+  .fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; border-right:2.5px solid var(--ink)}
+  .knob{position:absolute; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%;
+        background:#fff; border:3px solid var(--ink); box-shadow:0 2px 0 var(--ink)}
+
+  .pill{
+    align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 16px;
+    background:var(--mint); border:2.5px solid var(--ink); border-radius:999px;
+    font-weight:900; font-size:16px; box-shadow:0 3px 0 var(--ink);
+  }
+  .pill .trend{background:#fff; border:2px solid var(--ink); border-radius:999px; font-size:12px; padding:1px 7px; color:var(--ink)}
+
+  .price{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--butter); border:2.5px solid var(--ink); border-radius:18px; padding:8px 10px;
+    box-shadow:0 3px 0 var(--ink);
+  }
+  .price .val{font-size:30px; font-weight:900; letter-spacing:.3px}
+  .step{
+    width:42px; height:42px; border-radius:50%; border:2.5px solid var(--ink); background:#fff;
+    color:var(--ink); font:900 24px/1 "Nunito","Segoe UI Rounded","Trebuchet MS",sans-serif;
+    box-shadow:0 3px 0 var(--ink); cursor:pointer; padding:0; display:grid; place-items:center;
+  }
+
+  .stock{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .srow{
+    display:flex; align-items:center; gap:8px; background:#fff; border:2.5px solid var(--ink);
+    border-radius:14px; padding:7px 9px; box-shadow:0 2px 0 var(--ink);
+  }
+  .srow svg{width:28px; height:28px; flex:0 0 28px}
+  .srow .nm{font-size:12px; font-weight:800; opacity:.75; line-height:1}
+  .srow .n{font-size:20px; font-weight:900; line-height:1.1}
+
+  .open{
+    margin-top:auto; height:68px; border-radius:999px; border:3px solid var(--ink);
+    background:#8BE0A0; color:var(--ink); font:900 25px/1 "Nunito","Segoe UI Rounded","Trebuchet MS",sans-serif;
+    letter-spacing:.3px; box-shadow:0 7px 0 var(--ink); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .open .play{font-size:20px}
+
+  /* ---------- bottom strip ---------- */
+  .bottom{
+    height:72px; flex:0 0 72px; display:flex; align-items:center; gap:14px; padding:0 16px;
+    background:#FFEFC2; border-top:3px solid var(--ink);
+  }
+  .speed{display:flex; gap:6px}
+  .spd{
+    width:56px; height:42px; border:2.5px solid var(--ink); border-radius:14px; background:#fff;
+    font:900 17px/1 "Nunito","Segoe UI Rounded","Trebuchet MS",sans-serif; color:var(--ink);
+    box-shadow:0 3px 0 var(--ink); padding:0; cursor:pointer;
+  }
+  .spd.on{background:var(--lemon)}
+  .ticker{
+    flex:1; min-width:0; height:46px; display:flex; align-items:center; gap:10px; padding:0 14px;
+    background:#fff; border:2.5px solid var(--ink); border-radius:14px; box-shadow:0 3px 0 var(--ink);
+    overflow:hidden; white-space:nowrap;
+  }
+  .ticker .paper{font-size:20px}
+  .ticker .head{font-weight:900; font-size:17px; letter-spacing:.3px}
+  .ticker .head em{font-style:normal; background:var(--peach); border-radius:6px; padding:0 6px}
+  .ticker .sub{font-weight:700; font-size:15px; opacity:.8}
+  .funnel{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800; white-space:nowrap}
+  .fstep{border:2px solid var(--ink); border-radius:999px; padding:4px 11px; background:#fff}
+  .fstep:nth-of-type(1){background:#fff}
+  .fstep:nth-of-type(2){background:var(--sky)}
+  .fstep:nth-of-type(3){background:var(--butter)}
+  .fstep:nth-of-type(4){background:var(--mint)}
+  .arr{opacity:.6}
+  .cap{font-size:17px; font-weight:800; margin:0; letter-spacing:.2px; text-align:center}
+</style>
+</head>
+<body>
+
+<!-- shared lemon icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lemon" viewBox="0 -4 40 36">
+      <path d="M20 6 Q25 -1 33 2 Q27 9 20 6 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="20" cy="17" rx="17" ry="13" fill="#FFD43B" stroke="#5B4636" stroke-width="2.6"/>
+      <ellipse cx="20" cy="17" rx="17" ry="13" fill="none"/>
+      <ellipse cx="13" cy="11" rx="4" ry="2.2" fill="#FFE58A" transform="rotate(-20 13 11)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frame" id="frame">
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="top">
+    <div class="logo">
+      <svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+        <ellipse cx="22" cy="21" rx="19" ry="14" fill="#FFD43B" stroke="#5B4636" stroke-width="3"/>
+        <ellipse cx="3.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+        <ellipse cx="40.5" cy="21" rx="4" ry="3" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5"/>
+        <ellipse cx="14" cy="14" rx="5" ry="2.6" fill="#FFF3B8" transform="rotate(-22 14 14)"/>
+        <path d="M24 9 Q30 1 38 4 Q32 12 24 9 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <span class="name">Lemon Lane</span>
+    </div>
+    <div class="chip">Day 7 · Saturday</div>
+    <div class="grow"></div>
+    <div class="chip cash">$248.50</div>
+    <div class="rep" title="Reputation 3 of 5">
+      <small>Rep</small>
+      <svg viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+      <svg viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+      <svg viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+      <svg class="off" viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+      <svg class="off" viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+    </div>
+    <div class="chip weather">☀ 31°C Sunny</div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <div class="main">
+
+    <!-- ----- SCENE ----- -->
+    <section class="scene">
+      <svg viewBox="0 0 980 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Street scene with lemonade stand">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#BFE6FF"/>
+            <stop offset="0.7" stop-color="#DDF1FF"/>
+            <stop offset="1" stop-color="#FFF3D6"/>
+          </linearGradient>
+          <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FFE58A" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#FFE58A" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="picket" width="24" height="56" patternUnits="userSpaceOnUse">
+            <rect x="3" y="0" width="17" height="56" rx="7" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+          </pattern>
+          <pattern id="stripe" width="77" height="10" patternUnits="userSpaceOnUse" patternTransform="translate(326 0)">
+            <rect width="38.5" height="10" fill="#FFD43B"/>
+            <rect x="38.5" width="38.5" height="10" fill="#FFFFFF"/>
+          </pattern>
+          <pattern id="planks" width="256" height="34" patternUnits="userSpaceOnUse" patternTransform="translate(352 236)">
+            <rect width="256" height="34" fill="#FFF0C8"/>
+            <rect y="32" width="256" height="2" fill="#E9C98F"/>
+          </pattern>
+          <pattern id="slats" width="46" height="112" patternUnits="userSpaceOnUse" patternTransform="translate(346 412)">
+            <rect width="46" height="112" fill="#E8B07E"/>
+            <rect x="44" width="3" height="112" fill="#C98E5E" opacity="0.6"/>
+          </pattern>
+          <pattern id="pave" width="90" height="56" patternUnits="userSpaceOnUse" patternTransform="translate(0 520)">
+            <rect x="88" y="0" width="2.5" height="56" fill="#5B4636" opacity="0.16"/>
+          </pattern>
+        </defs>
+
+        <!-- sky -->
+        <rect width="980" height="520" fill="url(#sky)"/>
+
+        <!-- sun -->
+        <circle cx="820" cy="100" r="92" fill="url(#halo)"/>
+        <g stroke="#FFD43B" stroke-width="6" stroke-linecap="round">
+          <line x1="882" y1="100" x2="904" y2="100"/>
+          <line x1="864" y1="144" x2="879" y2="159"/>
+          <line x1="820" y1="162" x2="820" y2="184"/>
+          <line x1="776" y1="144" x2="761" y2="159"/>
+          <line x1="758" y1="100" x2="736" y2="100"/>
+          <line x1="776" y1="56" x2="761" y2="41"/>
+          <line x1="820" y1="38" x2="820" y2="16"/>
+          <line x1="864" y1="56" x2="879" y2="41"/>
+        </g>
+        <circle cx="820" cy="100" r="46" fill="#FFD43B" stroke="#5B4636" stroke-width="3"/>
+        <circle cx="805" cy="84" r="14" fill="#FFE58A"/>
+
+        <!-- clouds -->
+        <g transform="translate(160,112)">
+          <g fill="#FFFFFF">
+            <circle cx="0" cy="0" r="30"/><circle cx="36" cy="-14" r="40"/>
+            <circle cx="78" cy="-2" r="30"/><rect x="-30" y="0" width="138" height="30" rx="15"/>
+          </g>
+          <rect x="-24" y="22" width="126" height="8" rx="4" fill="#D6ECFF"/>
+        </g>
+        <g transform="translate(560,70) scale(0.8)">
+          <g fill="#FFFFFF">
+            <circle cx="0" cy="0" r="30"/><circle cx="36" cy="-14" r="40"/>
+            <circle cx="78" cy="-2" r="30"/><rect x="-30" y="0" width="138" height="30" rx="15"/>
+          </g>
+          <rect x="-24" y="22" width="126" height="8" rx="4" fill="#D6ECFF"/>
+        </g>
+        <g transform="translate(40,230) scale(0.55)">
+          <g fill="#FFFFFF">
+            <circle cx="0" cy="0" r="30"/><circle cx="36" cy="-14" r="40"/>
+            <circle cx="78" cy="-2" r="30"/><rect x="-30" y="0" width="138" height="30" rx="15"/>
+          </g>
+        </g>
+
+        <!-- rolling hills -->
+        <path d="M-10 410 C120 290 260 282 400 370 S680 296 990 350 L990 520 L-10 520 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M400 370 C470 330 560 320 640 360" fill="none" stroke="#7FD1A6" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+        <path d="M-10 436 C150 360 330 352 520 424 S860 382 990 412 L990 520 L-10 520 Z" fill="#7FD1A6" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- trees (back) -->
+        <g transform="translate(300,470)">
+          <rect x="-8" y="-70" width="16" height="84" rx="6" fill="#C48F6A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="0" cy="-108" r="50" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-30" cy="-78" r="34" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="30" cy="-80" r="36" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-10" cy="-130" r="16" fill="#9BE3C3"/>
+          <circle cx="26" cy="-96" r="16" fill="#4FB584" opacity="0.7"/>
+        </g>
+
+        <!-- grass band -->
+        <rect x="0" y="466" width="980" height="56" fill="#A8E6A1"/>
+        <rect x="0" y="466" width="980" height="4" fill="#8FD98A"/>
+        <g fill="#FFB59A" stroke="#5B4636" stroke-width="1.5">
+          <circle cx="120" cy="500" r="5"/><circle cx="700" cy="504" r="5"/><circle cx="880" cy="494" r="4.5"/>
+        </g>
+        <g fill="#FFD43B" stroke="#5B4636" stroke-width="1.5">
+          <circle cx="250" cy="506" r="4.5"/><circle cx="640" cy="492" r="4"/><circle cx="20" cy="496" r="4"/>
+        </g>
+
+        <!-- picket fence (left) -->
+        <rect x="0" y="436" width="330" height="8" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+        <rect x="0" y="462" width="330" height="8" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+        <rect x="0" y="420" width="330" height="60" fill="url(#picket)"/>
+
+        <!-- tree (left, front of fence) -->
+        <g transform="translate(40,470)">
+          <rect x="-11" y="-86" width="22" height="100" rx="7" fill="#C48F6A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="0" cy="-132" r="64" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-42" cy="-92" r="40" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="42" cy="-96" r="42" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-16" cy="-158" r="20" fill="#9BE3C3"/>
+          <circle cx="34" cy="-118" r="22" fill="#4FB584" opacity="0.7"/>
+          <circle cx="-44" cy="-60" r="2" fill="none"/>
+        </g>
+
+        <!-- right tree (behind foodie) -->
+        <g transform="translate(968,470)">
+          <rect x="-9" y="-80" width="18" height="90" rx="6" fill="#C48F6A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="0" cy="-120" r="56" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-30" cy="-86" r="36" fill="#6CC59A" stroke="#5B4636" stroke-width="3"/>
+          <circle cx="-12" cy="-140" r="16" fill="#9BE3C3"/>
+          <circle cx="28" cy="-100" r="18" fill="#4FB584" opacity="0.7"/>
+        </g>
+
+        <!-- sidewalk -->
+        <rect x="0" y="520" width="980" height="56" fill="#FFEBC9"/>
+        <rect x="0" y="520" width="980" height="56" fill="url(#pave)"/>
+        <rect x="0" y="520" width="980" height="3" fill="#5B4636" opacity="0.5"/>
+
+        <!-- street -->
+        <rect x="0" y="586" width="980" height="78" fill="#D9CFC1"/>
+        <line x1="0" y1="630" x2="980" y2="630" stroke="#FFD43B" stroke-width="6" stroke-dasharray="34 24"/>
+        <rect x="0" y="576" width="980" height="10" fill="#FFF8E7" stroke="#5B4636" stroke-width="3"/>
+
+        <!-- ===== LEMONADE STAND ===== -->
+        <!-- ground shadow -->
+        <ellipse cx="482" cy="526" rx="168" ry="9" fill="#5B4636" opacity="0.18"/>
+
+        <!-- back wall -->
+        <rect x="352" y="236" width="256" height="160" fill="url(#planks)" stroke="#5B4636" stroke-width="3"/>
+        <!-- posts -->
+        <rect x="338" y="236" width="18" height="292" rx="6" fill="#E8B07E" stroke="#5B4636" stroke-width="3"/>
+        <rect x="604" y="236" width="18" height="292" rx="6" fill="#E8B07E" stroke="#5B4636" stroke-width="3"/>
+
+        <!-- sign -->
+        <rect x="380" y="250" width="200" height="52" rx="10" fill="#5B4636" stroke="#5B4636" stroke-width="3"/>
+        <rect x="386" y="256" width="188" height="40" rx="7" fill="none" stroke="#FFF8E7" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+        <text x="480" y="287" text-anchor="middle" font-family="Nunito,'Segoe UI Rounded','Trebuchet MS',sans-serif" font-size="23" font-weight="900" fill="#FFF8E7" letter-spacing="0.5">LEMONADE 1.50</text>
+
+        <!-- awning -->
+        <rect x="326" y="170" width="308" height="46" fill="url(#stripe)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#5B4636" stroke-width="2.6">
+          <circle cx="345.25" cy="216" r="19.25" fill="#FFD43B"/>
+          <circle cx="383.75" cy="216" r="19.25" fill="#FFFFFF"/>
+          <circle cx="422.25" cy="216" r="19.25" fill="#FFD43B"/>
+          <circle cx="460.75" cy="216" r="19.25" fill="#FFFFFF"/>
+          <circle cx="499.25" cy="216" r="19.25" fill="#FFD43B"/>
+          <circle cx="537.75" cy="216" r="19.25" fill="#FFFFFF"/>
+          <circle cx="576.25" cy="216" r="19.25" fill="#FFD43B"/>
+          <circle cx="614.75" cy="216" r="19.25" fill="#FFFFFF"/>
+        </g>
+        <rect x="316" y="160" width="328" height="14" rx="7" fill="#FFF8E7" stroke="#5B4636" stroke-width="3"/>
+
+        <!-- kid keeper (behind counter) -->
+        <rect x="446" y="380" width="48" height="22" rx="9" fill="#9BE3C3" stroke="#5B4636" stroke-width="3"/>
+        <circle cx="470" cy="354" r="26" fill="#F6C9A0" stroke="#5B4636" stroke-width="3"/>
+        <path d="M444 350 Q444 322 470 322 Q496 322 496 350 Q486 338 470 338 Q454 338 444 350 Z" fill="#5B4636"/>
+        <path d="M446 334 Q470 312 494 334 L494 340 Q470 326 446 340 Z" fill="#FFD43B" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="461" cy="356" r="3" fill="#5B4636"/>
+        <circle cx="479" cy="356" r="3" fill="#5B4636"/>
+        <circle cx="455" cy="366" r="4.5" fill="#FFB59A" opacity="0.8"/>
+        <circle cx="485" cy="366" r="4.5" fill="#FFB59A" opacity="0.8"/>
+        <path d="M463 366 Q470 372 477 366" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- keeper arms on counter -->
+        <rect x="428" y="384" width="14" height="28" rx="7" fill="#9BE3C3" stroke="#5B4636" stroke-width="3"/>
+        <rect x="498" y="384" width="14" height="28" rx="7" fill="#9BE3C3" stroke="#5B4636" stroke-width="3"/>
+
+        <!-- counter -->
+        <rect x="346" y="412" width="288" height="112" rx="6" fill="url(#slats)" stroke="#5B4636" stroke-width="3"/>
+        <rect x="334" y="390" width="312" height="24" rx="9" fill="#F0BE8E" stroke="#5B4636" stroke-width="3"/>
+        <rect x="346" y="396" width="288" height="5" rx="2.5" fill="#FFF8E7" opacity="0.6"/>
+
+        <!-- pitcher of lemonade -->
+        <path d="M372 390 L372 352 Q372 336 388 336 L400 336 Q416 336 416 352 L416 390 Z" fill="#FFF3B8" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M378 364 L410 364 L410 388 Q410 390 407 390 L381 390 Q378 390 378 388 Z" fill="#FFD43B"/>
+        <path d="M416 350 Q434 352 432 370 Q430 384 416 382" fill="none" stroke="#5B4636" stroke-width="3" stroke-linecap="round"/>
+        <rect x="384" y="350" width="12" height="12" rx="2" fill="#BFE6FF" stroke="#5B4636" stroke-width="2" transform="rotate(12 390 356)"/>
+        <rect x="398" y="344" width="11" height="11" rx="2" fill="#BFE6FF" stroke="#5B4636" stroke-width="2" transform="rotate(-10 403 350)"/>
+
+        <!-- cups -->
+        <g stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <path d="M514 358 L538 358 L535 388 L517 388 Z" fill="#FFFFFF"/>
+          <path d="M516 366 L536 366 L534.5 387 L517.5 387 Z" fill="#FFD43B" stroke="none"/>
+          <path d="M544 352 L568 352 L565 388 L547 388 Z" fill="#FFFFFF"/>
+          <path d="M546 362 L566 362 L564.5 387 L547.5 387 Z" fill="#FFD43B" stroke="none"/>
+        </g>
+        <ellipse cx="600" cy="384" rx="14" ry="10" fill="#FFD43B" stroke="#5B4636" stroke-width="2.6"/>
+        <ellipse cx="596" cy="380" rx="4" ry="2" fill="#FFF3B8" transform="rotate(-20 596 380)"/>
+
+        <!-- ===== CUSTOMERS ===== -->
+        <!-- shadows -->
+        <g fill="#5B4636" opacity="0.18">
+          <ellipse cx="95" cy="551" rx="26" ry="6"/>
+          <ellipse cx="215" cy="552" rx="36" ry="7"/>
+          <ellipse cx="690" cy="552" rx="36" ry="7"/>
+          <ellipse cx="790" cy="552" rx="36" ry="7"/>
+          <ellipse cx="905" cy="552" rx="36" ry="7"/>
+        </g>
+
+        <!-- KID (scale .72) : Perfect! -->
+        <g transform="translate(95,548) scale(0.72)" stroke="#5B4636" stroke-width="3.4" stroke-linejoin="round">
+          <rect x="-16" y="-62" width="14" height="62" rx="6" fill="#BFE6FF"/>
+          <rect x="2" y="-62" width="14" height="62" rx="6" fill="#BFE6FF"/>
+          <ellipse cx="-9" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <ellipse cx="9" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <rect x="-26" y="-130" width="52" height="72" rx="22" fill="#FFD43B"/>
+          <rect x="8" y="-124" width="14" height="60" rx="8" fill="#F5BE1E" stroke="none" opacity="0.55"/>
+          <rect x="-38" y="-122" width="13" height="56" rx="6.5" fill="#FFD43B"/>
+          <rect x="25" y="-122" width="13" height="56" rx="6.5" fill="#FFD43B"/>
+          <circle cx="-31" cy="-64" r="7" fill="#F6C9A0"/>
+          <circle cx="31" cy="-64" r="7" fill="#F6C9A0"/>
+          <rect x="30" y="-100" width="18" height="24" rx="3" fill="#FFFFFF"/>
+          <rect x="32" y="-92" width="14" height="14" rx="2" fill="#FFD43B" stroke="none"/>
+          <circle cx="0" cy="-160" r="31" fill="#F6C9A0"/>
+          <path d="M-31 -162 Q-31 -194 0 -194 Q31 -194 31 -162 Q18 -176 0 -174 Q-18 -176 -31 -162 Z" fill="#FFB59A"/>
+          <rect x="8" y="-172" width="30" height="9" rx="4.5" fill="#FFB59A"/>
+          <path d="M-31 -162 Q-20 -178 -6 -176" fill="none" stroke="#5B4636" stroke-width="0" />
+          <circle cx="-11" cy="-156" r="3.2" fill="#5B4636" stroke="none"/>
+          <circle cx="11" cy="-156" r="3.2" fill="#5B4636" stroke="none"/>
+          <circle cx="-17" cy="-144" r="5" fill="#FFB59A" stroke="none" opacity="0.8"/>
+          <circle cx="17" cy="-144" r="5" fill="#FFB59A" stroke="none" opacity="0.8"/>
+          <path d="M-8 -142 Q0 -134 8 -142" fill="none" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- JOGGER : Too icy -->
+        <g transform="translate(215,548)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <g transform="rotate(-16 -10 -62)">
+            <rect x="-17" y="-64" width="14" height="64" rx="6" fill="#FFB59A"/>
+            <ellipse cx="-10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          </g>
+          <g transform="rotate(18 10 -62)">
+            <rect x="3" y="-64" width="14" height="64" rx="6" fill="#FFB59A"/>
+            <ellipse cx="10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          </g>
+          <rect x="-26" y="-134" width="52" height="76" rx="22" fill="#9BE3C3"/>
+          <rect x="8" y="-128" width="16" height="66" rx="10" fill="#7FD1A6" stroke="none" opacity="0.55"/>
+          <rect x="-40" y="-132" width="14" height="58" rx="7" fill="#9BE3C3" transform="rotate(-24 -33 -103)"/>
+          <rect x="26" y="-130" width="14" height="58" rx="7" fill="#9BE3C3" transform="rotate(20 33 -101)"/>
+          <circle cx="-44" cy="-70" r="7" fill="#E9AD82"/>
+          <circle cx="40" cy="-74" r="7" fill="#E9AD82"/>
+          <circle cx="0" cy="-160" r="27" fill="#E9AD82"/>
+          <path d="M-27 -160 Q-28 -188 0 -186 Q28 -188 27 -160 Q18 -176 0 -174 Q-16 -176 -27 -160 Z" fill="#5B4636"/>
+          <ellipse cx="-27" cy="-150" rx="8" ry="14" fill="#5B4636"/>
+          <path d="M-27 -170 Q0 -182 27 -170" fill="none" stroke="#FFD43B" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="-9" cy="-157" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="9" cy="-157" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="-15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <circle cx="15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <path d="M-7 -142 Q0 -136 7 -142" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- OFFICE WORKER : Pricey -->
+        <g transform="translate(690,548)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <rect x="-17" y="-64" width="14" height="64" rx="6" fill="#6F9BC6"/>
+          <rect x="3" y="-64" width="14" height="64" rx="6" fill="#6F9BC6"/>
+          <ellipse cx="-10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <ellipse cx="10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <rect x="-26" y="-134" width="52" height="76" rx="22" fill="#8FB8DE"/>
+          <rect x="8" y="-128" width="16" height="66" rx="10" fill="#6F9BC6" stroke="none" opacity="0.5"/>
+          <path d="M-10 -134 L0 -120 L10 -134 Z" fill="#FFFFFF"/>
+          <path d="M0 -118 L-5 -108 L0 -88 L5 -108 Z" fill="#FFB59A"/>
+          <rect x="-38" y="-126" width="14" height="58" rx="7" fill="#8FB8DE"/>
+          <rect x="24" y="-126" width="14" height="58" rx="7" fill="#8FB8DE"/>
+          <circle cx="-31" cy="-66" r="7" fill="#F6C9A0"/>
+          <circle cx="31" cy="-66" r="7" fill="#F6C9A0"/>
+          <rect x="20" y="-54" width="36" height="26" rx="5" fill="#C48F6A"/>
+          <path d="M30 -54 V-62 H46 V-54" fill="none" stroke-width="3"/>
+          <circle cx="0" cy="-160" r="27" fill="#F6C9A0"/>
+          <path d="M-27 -160 Q-29 -190 2 -188 Q29 -188 27 -160 Q20 -176 4 -172 Q-12 -174 -27 -160 Z" fill="#5B4636"/>
+          <circle cx="-9" cy="-157" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="9" cy="-157" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="-15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <circle cx="15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <path d="M-7 -143 Q0 -137 7 -143" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- TOURIST : Long line -->
+        <g transform="translate(790,548)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <rect x="-17" y="-64" width="14" height="64" rx="6" fill="#E8C9A0"/>
+          <rect x="3" y="-64" width="14" height="64" rx="6" fill="#E8C9A0"/>
+          <ellipse cx="-10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <ellipse cx="10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <rect x="-26" y="-134" width="52" height="76" rx="22" fill="#FFE58A"/>
+          <rect x="8" y="-128" width="16" height="66" rx="10" fill="#FFD43B" stroke="none" opacity="0.5"/>
+          <rect x="-38" y="-126" width="14" height="58" rx="7" fill="#FFE58A"/>
+          <rect x="24" y="-126" width="14" height="58" rx="7" fill="#FFE58A"/>
+          <circle cx="-31" cy="-66" r="7" fill="#E9AD82"/>
+          <circle cx="31" cy="-66" r="7" fill="#E9AD82"/>
+          <rect x="22" y="-108" width="26" height="20" rx="4" fill="#5B4636"/>
+          <circle cx="35" cy="-98" r="6.5" fill="#BFE6FF" stroke="#FFF8E7" stroke-width="2"/>
+          <circle cx="0" cy="-160" r="27" fill="#E9AD82"/>
+          <path d="M-42 -180 Q0 -206 42 -180 Q0 -170 -42 -180 Z" fill="#FFE58A"/>
+          <rect x="-21" y="-206" width="42" height="28" rx="13" fill="#FFE58A"/>
+          <rect x="-21" y="-184" width="42" height="6" fill="#FFB59A"/>
+          <circle cx="-9" cy="-156" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="9" cy="-156" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="-15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <circle cx="15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.85"/>
+          <path d="M-7 -142 Q0 -136 7 -142" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- FOODIE : Ooh, mint? -->
+        <g transform="translate(905,548)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <rect x="-17" y="-64" width="14" height="64" rx="6" fill="#5B4636"/>
+          <rect x="3" y="-64" width="14" height="64" rx="6" fill="#5B4636"/>
+          <ellipse cx="-10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <ellipse cx="10" cy="2" rx="11" ry="6" fill="#5B4636" stroke="none"/>
+          <rect x="-26" y="-134" width="52" height="76" rx="22" fill="#FFB59A"/>
+          <rect x="8" y="-128" width="16" height="66" rx="10" fill="#FF9F7E" stroke="none" opacity="0.6"/>
+          <rect x="-12" y="-100" width="24" height="30" rx="6" fill="#FFF8E7" stroke-width="2.4"/>
+          <rect x="-38" y="-126" width="14" height="58" rx="7" fill="#FFB59A"/>
+          <rect x="24" y="-126" width="14" height="58" rx="7" fill="#FFB59A"/>
+          <circle cx="-31" cy="-66" r="7" fill="#F6C9A0"/>
+          <rect x="22" y="-96" width="26" height="34" rx="3" fill="#FFF8E7"/>
+          <path d="M22 -96 L35 -86 L48 -96" fill="none" stroke-width="2.4"/>
+          <circle cx="0" cy="-160" r="27" fill="#F6C9A0"/>
+          <ellipse cx="4" cy="-186" rx="31" ry="11" fill="#C48F6A"/>
+          <circle cx="4" cy="-196" r="4" fill="#C48F6A" stroke="none"/>
+          <circle cx="-9" cy="-156" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="9" cy="-156" r="3" fill="#5B4636" stroke="none"/>
+          <circle cx="-15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.8"/>
+          <circle cx="15" cy="-145" r="4.5" fill="#FFB59A" stroke="none" opacity="0.8"/>
+          <path d="M-7 -142 Q0 -136 7 -142" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- a little car in the street -->
+        <g transform="translate(700,600)" stroke="#5B4636" stroke-width="3" stroke-linejoin="round">
+          <rect x="0" y="0" width="150" height="40" rx="16" fill="#BFE6FF"/>
+          <path d="M34 0 Q44 -18 64 -18 L100 -18 Q114 -18 120 0 Z" fill="#BFE6FF"/>
+          <path d="M42 -2 Q50 -12 64 -12 L98 -12 Q108 -12 112 -2 Z" fill="#FFFFFF" stroke-width="2.4"/>
+          <circle cx="36" cy="40" r="12" fill="#5B4636"/>
+          <circle cx="116" cy="40" r="12" fill="#5B4636"/>
+          <circle cx="36" cy="40" r="4" fill="#FFF8E7" stroke="none"/>
+          <circle cx="116" cy="40" r="4" fill="#FFF8E7" stroke="none"/>
+          <rect x="136" y="12" width="10" height="7" rx="3" fill="#FFD43B"/>
+        </g>
+
+        <!-- ===== SPEECH BUBBLES ===== -->
+        <g font-family="Nunito,'Segoe UI Rounded','Trebuchet MS',sans-serif" font-size="15" font-weight="800" fill="#5B4636" stroke="none">
+          <!-- kid -->
+          <g transform="translate(34,366)">
+            <rect x="0" y="0" width="122" height="36" rx="18" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+            <path d="M52 35 L61 47 L70 35 Z" fill="#FFF8E7"/>
+            <path d="M52 34.5 L61 47 L70 34.5" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="53" y="31" width="16" height="5" fill="#FFF8E7"/>
+            <text x="61" y="24" text-anchor="middle">Perfect! 😋</text>
+          </g>
+          <!-- jogger -->
+          <g transform="translate(152,316)">
+            <rect x="0" y="0" width="122" height="36" rx="18" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+            <path d="M52 35 L61 47 L70 35 Z" fill="#FFF8E7"/>
+            <path d="M52 34.5 L61 47 L70 34.5" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="53" y="31" width="16" height="5" fill="#FFF8E7"/>
+            <text x="61" y="24" text-anchor="middle">Too icy 🥶</text>
+          </g>
+          <!-- office worker -->
+          <g transform="translate(626,316)">
+            <rect x="0" y="0" width="122" height="36" rx="18" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+            <path d="M52 35 L61 47 L70 35 Z" fill="#FFF8E7"/>
+            <path d="M52 34.5 L61 47 L70 34.5" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="53" y="31" width="16" height="5" fill="#FFF8E7"/>
+            <text x="61" y="24" text-anchor="middle">Pricey… 💸</text>
+          </g>
+          <!-- tourist -->
+          <g transform="translate(725,284)">
+            <rect x="0" y="0" width="128" height="36" rx="18" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+            <path d="M55 35 L64 47 L73 35 Z" fill="#FFF8E7"/>
+            <path d="M55 34.5 L64 47 L73 34.5" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="56" y="31" width="16" height="5" fill="#FFF8E7"/>
+            <text x="64" y="24" text-anchor="middle">Long line ⏳</text>
+          </g>
+          <!-- foodie -->
+          <g transform="translate(838,322)">
+            <rect x="0" y="0" width="128" height="36" rx="18" fill="#FFF8E7" stroke="#5B4636" stroke-width="2.5"/>
+            <path d="M55 35 L64 47 L73 35 Z" fill="#FFF8E7"/>
+            <path d="M55 34.5 L64 47 L73 34.5" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="56" y="31" width="16" height="5" fill="#FFF8E7"/>
+            <text x="64" y="24" text-anchor="middle">Ooh, mint? 🌿</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ----- RIGHT PANEL ----- -->
+    <aside class="side">
+      <div class="card">
+        <h2>Today's Plan</h2>
+
+        <div class="sl">
+          <div class="sl-h"><span>Lemons</span><b>5</b></div>
+          <div class="track">
+            <div class="fill" style="width:62.5%;background:var(--lemon)"></div>
+            <div class="knob" style="left:62.5%"></div>
+          </div>
+        </div>
+
+        <div class="sl">
+          <div class="sl-h"><span>Sugar</span><b>3</b></div>
+          <div class="track">
+            <div class="fill" style="width:50%;background:var(--peach)"></div>
+            <div class="knob" style="left:50%"></div>
+          </div>
+        </div>
+
+        <div class="sl">
+          <div class="sl-h"><span>Ice</span><b>4</b></div>
+          <div class="track">
+            <div class="fill" style="width:50%;background:var(--sky)"></div>
+            <div class="knob" style="left:50%"></div>
+          </div>
+        </div>
+
+        <div class="sec-l">Flavor</div>
+        <div class="pill">🌿 Mint <span class="trend">(+trend!)</span></div>
+
+        <div class="sec-l">Price</div>
+        <div class="price">
+          <button class="step" aria-label="Decrease price">−</button>
+          <span class="val">$1.50</span>
+          <button class="step" aria-label="Increase price">+</button>
+        </div>
+
+        <div class="sec-l">Stock</div>
+        <div class="stock">
+          <div class="srow">
+            <svg viewBox="0 -4 40 36"><use href="#lemon"/></svg>
+            <div><div class="nm">Lemons</div><div class="n">42</div></div>
+          </div>
+          <div class="srow">
+            <svg viewBox="0 0 28 28">
+              <rect x="3" y="3" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.5"/>
+              <circle cx="10" cy="10" r="2" fill="#5B4636"/><circle cx="18" cy="10" r="2" fill="#5B4636"/>
+              <circle cx="10" cy="18" r="2" fill="#5B4636"/><circle cx="18" cy="18" r="2" fill="#5B4636"/>
+            </svg>
+            <div><div class="nm">Sugar</div><div class="n">18</div></div>
+          </div>
+          <div class="srow">
+            <svg viewBox="0 0 28 28">
+              <rect x="4" y="4" width="20" height="20" rx="5" fill="#BFE6FF" stroke="#5B4636" stroke-width="2.5" transform="rotate(12 14 14)"/>
+              <path d="M9 9 L13 8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div><div class="nm">Ice</div><div class="n">60</div></div>
+          </div>
+          <div class="srow">
+            <svg viewBox="0 0 28 28">
+              <path d="M5 6 L23 6 L20 26 L8 26 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M6.6 12 L21.4 12 L20 26 L8 26 Z" fill="#FFD43B"/>
+              <path d="M5 6 L23 6 L20 26 L8 26 Z" fill="none" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <div><div class="nm">Cups</div><div class="n">120</div></div>
+          </div>
+        </div>
+
+        <button class="open">Open Stand <span class="play">▶</span></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========== BOTTOM STRIP ========== -->
+  <footer class="bottom">
+    <div class="speed">
+      <button class="spd on">1×</button>
+      <button class="spd">2×</button>
+      <button class="spd">4×</button>
+    </div>
+    <div class="ticker">
+      <span class="paper">📰</span>
+      <span class="head"><em>HEATWAVE ROLLS IN</em> — parks packed all weekend!</span>
+    </div>
+    <div class="funnel">
+      <span class="fstep">Passed 140</span><span class="arr">→</span>
+      <span class="fstep">Stopped 61</span><span class="arr">→</span>
+      <span class="fstep">Bought 48</span><span class="arr">→</span>
+      <span class="fstep">Loved 39</span>
+    </div>
+  </footer>
+</div>
+
+<p class="cap">Option A — Sunny Storybook: cozy picture-book street, one stand you grow deeply.</p>
+
+</body>
+</html>

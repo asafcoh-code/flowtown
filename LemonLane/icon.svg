@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- lemon body -->
+  <ellipse cx="32" cy="37" rx="25" ry="19" fill="#FFD43B" stroke="#5B4636" stroke-width="3.5"/>
+  <!-- tips -->
+  <ellipse cx="7.5" cy="37" rx="4.5" ry="3.2" fill="#FFD43B" stroke="#5B4636" stroke-width="2.6"/>
+  <ellipse cx="56.5" cy="37" rx="4.5" ry="3.2" fill="#FFD43B" stroke="#5B4636" stroke-width="2.6"/>
+  <!-- highlight -->
+  <ellipse cx="21" cy="28" rx="5" ry="2.6" fill="#FFF3B8" transform="rotate(-22 21 28)"/>
+  <!-- leaf -->
+  <path d="M33 19 Q37 9 48 10 Q42 21 33 19 Z" fill="#9BE3C3" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- cute face -->
+  <circle cx="25" cy="38" r="2.8" fill="#5B4636"/>
+  <circle cx="39" cy="38" r="2.8" fill="#5B4636"/>
+  <circle cx="21" cy="44" r="3.4" fill="#FFB59A" opacity="0.85"/>
+  <circle cx="43" cy="44" r="3.4" fill="#FFB59A" opacity="0.85"/>
+  <path d="M28 43 Q32 47.5 36 43" fill="none" stroke="#5B4636" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

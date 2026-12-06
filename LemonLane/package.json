@@ -1,0 +1,8 @@
+{
+  "name": "lemon-lane",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sim": "node sim/run.mjs"
+  }
+}
